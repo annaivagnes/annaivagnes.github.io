@@ -283,7 +283,7 @@ footer {
 
     a {
         display: block;
-        color: $text;
+        color: #b7dedd;
         padding: 10px;
 
         &:hover {
@@ -585,7 +585,6 @@ footer {
 .vtimeline-point {
     position: relative;
     display: block;
-    vertical-align: top;
     margin-bottom: 30px;
 }
 
@@ -631,6 +630,305 @@ footer {
     h2 {
         color: $heading;
         margin-bottom: 50px;
+    }
+}
+
+#publications,
+#academic-service {
+    padding: 50px 15px 20px 15px;
+    border-bottom: 1px solid $border;
+    text-align: center;
+
+    h2 {
+        display: block;
+        width: fit-content;
+        margin: 0 auto 50px;
+        color: $heading;
+    }
+}
+
+#publications {
+    .education-block.thesis-highlight {
+        position: relative;
+        padding: 24px 28px;
+        border: 1px solid #f0c7b8;
+        border-left: 6px solid #c45f45;
+        background: #fff4ef;
+        box-shadow: 0 4px 16px rgba(150, 70, 48, 0.12);
+
+        .education-date {
+            align-self: flex-start;
+            padding: 4px 9px;
+            border-radius: 3px;
+            background: #c45f45;
+            color: #fff;
+            font-size: 0.76em;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: #8d3928;
+            font-size: 1.28em;
+            font-weight: 700;
+        }
+
+        h3:before {
+            color: #c45f45;
+            content: "\f02d";
+        }
+
+        h4 {
+            color: #a64b36;
+            font-weight: 700;
+        }
+
+        .thesis-summary {
+            display: block;
+            margin-top: 12px;
+            color: $text;
+            font-size: 0.94em;
+            line-height: 1.65;
+        }
+
+        a {
+            border-color: #c45f45;
+            background: #c45f45;
+            color: #fff;
+            font-size: 0.88em;
+            font-weight: 700;
+
+            &:before {
+                margin-right: 7px;
+                font-family: FontAwesome;
+                content: "\f08e";
+            }
+
+            &:hover {
+                border-color: #a64b36;
+                background: #a64b36;
+            }
+        }
+    }
+
+    .education-block {
+        max-width: 900px;
+        padding: 20px 24px;
+        border: 1px solid #dceaf2;
+        border-left: 4px solid $base-color;
+        background: #f8fbfd;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 4px 14px rgba(55, 64, 84, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .col-md-20 {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .education-date {
+            align-self: flex-start;
+            float: none;
+            padding: 4px 9px;
+            border-radius: 3px;
+            background: #e7f2f8;
+            color: $base-color-hover;
+            font-size: 0.78em;
+            font-weight: 700;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+        }
+
+        h3 {
+            display: block;
+            float: none;
+            position: relative;
+            padding-left: 30px;
+            color: $heading;
+            font-size: 1.12em;
+            line-height: 1.45;
+
+            &:before {
+                position: absolute;
+                left: 0;
+                top: 2px;
+                color: $base-color;
+                font-family: FontAwesome;
+                font-size: 0.9em;
+                content: "\f0f6";
+            }
+        }
+
+        h4 {
+            clear: none;
+            margin: 12px 0 0;
+            color: #52748a;
+            font-size: 0.92em;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        p {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        a {
+            display: inline-flex;
+            float: none;
+            align-items: center;
+            margin: 0;
+            padding: 5px 10px;
+            border: 1px solid #d4e5ee;
+            border-radius: 3px;
+            background: #f1f8fb;
+            font-size: 0.82em;
+            font-weight: 500;
+            line-height: 1.4;
+            text-decoration: none;
+
+            &:hover {
+                border-color: #8db8cf;
+                background: #e5f1f7;
+            }
+
+            &[href*="arxiv"]:before {
+                margin-right: 6px;
+                font-family: FontAwesome;
+                content: "\f1c1";
+            }
+
+            &[href*="doi.org"]:before {
+                margin-right: 6px;
+                font-family: FontAwesome;
+                content: "\f08e";
+            }
+
+            &[href$=".bib"]:before {
+                margin-right: 6px;
+                font-family: FontAwesome;
+                content: "\f1c9";
+            }
+        }
+    }
+}
+
+#academic-service {
+    .education-block {
+        max-width: 820px;
+        padding: 22px 24px;
+        background: $background;
+        border-left: 3px solid $base-color;
+
+        h3 {
+            display: flex;
+            float: none;
+            align-items: center;
+            gap: 16px;
+            margin: 0 0 12px;
+            color: $heading;
+            font-size: 1.2em;
+            line-height: 1.4;
+        }
+
+        h3 i,
+        h3 .service-logo-link {
+            flex: 0 0 72px;
+            width: 72px;
+            height: 56px;
+        }
+
+        h3 i {
+            color: $base-color;
+            text-align: center;
+            font-size: 1.5em;
+        }
+
+        .service-logo-link {
+            display: block;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            line-height: 0;
+            transition: transform 0.2s ease;
+
+            &:hover {
+                transform: scale(1.06);
+                background: transparent;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $base-color;
+                outline-offset: 3px;
+            }
+        }
+
+        .service-logo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+            border: 1px solid $border;
+            border-radius: 3px;
+            background: #fff;
+        }
+
+        h3 span {
+            float: none;
+            flex: 1;
+            color: inherit;
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+        p {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            float: none;
+            margin: 12px 0 0;
+            padding: 5px 10px;
+            border: 1px solid $border;
+            border-radius: 3px;
+            background: #fff;
+            font-size: 0.88em;
+            text-decoration: none;
+
+            &:hover {
+                border-color: $base-color;
+                background: #f2f2f5;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    #academic-service .education-block {
+        padding: 16px;
+
+        h3 {
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1.05em;
+        }
+
+        h3 i,
+        h3 .service-logo-link {
+            flex-basis: 56px;
+            width: 56px;
+            height: 46px;
+        }
     }
 }
 
@@ -701,48 +999,67 @@ footer {
 }
 
 .project {
-    position: relative;
-    max-width: 900px;
+    display: grid;
+    grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+    align-items: stretch;
+    max-width: 1000px;
     margin: 0 auto 30px auto;
-    overflow: hidden;
+    border: 1px solid $border;
+    border-radius: 4px;
     background: #fff;
-    border-radius: 1px;
+    text-align: left;
 }
 
 .project-image {
-    float: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    padding: 20px;
+    background: #f2f2f5;
+
+    img {
+        display: block;
+        width: auto;
+        max-width: 100% !important;
+        max-height: 240px;
+        height: auto;
+        object-fit: contain;
+    }
 }
 
 .project-info {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    margin-left: 300px;
-    padding: 15px;
+    min-width: 0;
+    padding: 24px 28px;
 
     h3 {
-        font-size: 1.3em;
-        font-weight: 300;
+        font-size: 1.25em;
+        font-weight: 500;
         color: $heading;
-        margin: 0 0 15px 0;
+        margin: 0 0 12px;
+        line-height: 1.4;
     }
 
     p {
         color: $text;
-        margin: 0 0 8px 0;
-        font-size: 0.87em;
+        margin: 0 0 10px;
+        font-size: 0.92em;
+        line-height: 1.6;
     }
+
     a {
-        font-size: 0.87em;
+        color: $base-color-hover;
+        font-size: 0.92em;
+        font-weight: 500;
+        line-height: 1.6;
     }
 }
 
 .no-image {
+    grid-template-columns: 1fr;
+
     .project-info {
-        position: relative;
-        margin: 0;
-        padding: 30px 15px;
-        transform: none;
+        padding: 24px 28px;
     }
 }
 
@@ -1081,16 +1398,21 @@ footer {
         }
     }
 
-    .project-image {
-        display: none;
+    .project-info {
+        padding: 20px;
     }
 
-    .project-info {
-        position: relative;
-        margin: 0;
-        padding: 30px 15px;
-        top: auto;
-        transform: none;
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-image {
+        min-height: 190px;
+        padding: 16px;
+    }
+
+    .project-image img {
+        max-height: 210px;
     }
 
     footer {
@@ -1106,6 +1428,48 @@ footer {
 // Extra Small Devices
 @media only screen and (max-width : 480px) {
 
+    body {
+        font-size: 15px;
+    }
+
+    .heading {
+        font-size: 1.6em;
+        margin-bottom: 25px;
+    }
+
+    .education-block {
+        padding: 15px;
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.4;
+        }
+    }
+
+    .vtimeline-content {
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.4;
+        }
+
+        h4 {
+            font-size: 1em;
+        }
+    }
+
+    #about {
+        p {
+            display: block;
+        }
+
+        img {
+            display: block;
+            width: 140px;
+            max-width: 45%;
+            margin: 20px auto 0;
+        }
+    }
+
     #lead-content {
         h1 {
             font-size: 1.5em;
@@ -1117,7 +1481,6 @@ footer {
 
         a {
             font-size: 2em;
-            //padding: 5px 10px;
         }
         ul {
             display: inline-block;
@@ -1135,9 +1498,9 @@ footer {
     
         a {
             display: block;
-            padding: 10px 20px;
+            padding: 8px 14px;
             color: #b7dedd;
-            font-size: 1.5em;
+            font-size: 1.25em;
     
             &:hover {
                 color: $base-color-hover;

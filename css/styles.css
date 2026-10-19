@@ -1,3 +1,209 @@
+/* Publications */
+#publications {
+  padding: 50px 15px 20px;
+  border-bottom: 1px solid #dcd9d9;
+  text-align: center;
+}
+#publications > h2.heading {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 50px;
+  color: #374054;
+}
+#publications .education-block {
+  max-width: 900px;
+  margin: 0 auto 30px;
+  padding: 20px 24px;
+  border: 1px solid #dceaf2;
+  border-left: 4px solid #3a7ea8;
+  background: #f8fbfd;
+  text-align: left;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+#publications .education-block:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(55, 64, 84, 0.1);
+}
+#publications .education-block .col-md-20 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#publications .education-block .education-date {
+  align-self: flex-start;
+  float: none;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: #e7f2f8;
+  color: #26536f;
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+#publications .education-block h3 {
+  position: relative;
+  display: block;
+  float: none;
+  margin: 0;
+  padding-left: 30px;
+  color: #374054;
+  font-size: 1.12em;
+  line-height: 1.45;
+}
+#publications .education-block h3:before {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  color: #3a7ea8;
+  font-family: FontAwesome;
+  font-size: 0.9em;
+  content: "\f0f6";
+}
+#publications .education-block h4 {
+  clear: none;
+  margin: 12px 0 0;
+  color: #52748a;
+  font-size: 0.92em;
+  font-weight: 500;
+  line-height: 1.5;
+}
+#publications .education-block p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  color: #74808a;
+  font-size: 0.9em;
+}
+#publications .education-block .thesis-summary {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.94em;
+  line-height: 1.65;
+}
+#publications .education-block a {
+  display: inline-flex;
+  float: none;
+  align-items: center;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid #d4e5ee;
+  border-radius: 3px;
+  background: #f1f8fb;
+  color: #26536f;
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+#publications .education-block a:hover {
+  border-color: #8db8cf;
+  background: #e5f1f7;
+}
+#publications .education-block a[href*="arxiv"]:before {
+  margin-right: 6px;
+  font-family: FontAwesome;
+  content: "\f1c1";
+}
+#publications .education-block a[href*="doi.org"]:before {
+  margin-right: 6px;
+  font-family: FontAwesome;
+  content: "\f08e";
+}
+#publications .education-block a[href$=".bib"]:before {
+  margin-right: 6px;
+  font-family: FontAwesome;
+  content: "\f1c9";
+}
+#publications .education-block.thesis-highlight {
+  padding: 24px 28px;
+  border: 1px solid #f0c7b8;
+  border-left: 6px solid #c45f45;
+  background: #fff4ef;
+  box-shadow: 0 4px 16px rgba(150, 70, 48, 0.12);
+}
+#publications .education-block.thesis-highlight .education-date {
+  background: #c45f45;
+  color: #fff;
+  font-size: 0.76em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#publications .education-block.thesis-highlight h3 {
+  color: #8d3928;
+  font-size: 1.28em;
+  font-weight: 700;
+}
+#publications .education-block.thesis-highlight h3:before {
+  color: #c45f45;
+  content: "\f02d";
+}
+#publications .education-block.thesis-highlight h4 {
+  color: #a64b36;
+  font-weight: 700;
+}
+#publications .education-block.thesis-highlight a {
+  border-color: #c45f45;
+  background: #c45f45;
+  color: #fff;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+#publications .education-block.thesis-highlight a:before {
+  margin-right: 7px;
+  font-family: FontAwesome;
+  content: "\f08e";
+}
+#publications .education-block.thesis-highlight a:hover {
+  border-color: #a64b36;
+  background: #a64b36;
+}
+#academic-service .education-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#academic-service .education-block h3 .service-logo-link {
+  display: block;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+#academic-service .education-block .service-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+  border: 1px solid #dcd9d9;
+  border-radius: 3px;
+  background: #fff;
+}
+@media only screen and (max-width: 480px) {
+  #publications .education-block,
+  #publications .education-block.thesis-highlight {
+    padding: 16px;
+  }
+  #publications .education-block h3 {
+    padding-left: 26px;
+    font-size: 1.02em;
+    line-height: 1.4;
+  }
+  #publications .education-block .education-date {
+    max-width: 100%;
+    line-height: 1.4;
+  }
+  #academic-service .education-block h3 .service-logo-link {
+    flex-basis: 56px;
+    width: 56px;
+    height: 46px;
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */
 /*!
     Title: Dev Portfolio Template
     Version: 1.2.2
@@ -356,6 +562,36 @@ footer {
   z-index: 10;
   bottom: 15px;
   color: #fff;
+  /*
+      -------------------------------
+      ----- 7. Education Styles -----
+      -------------------------------
+  */
+  /*
+      -------------------------------
+      ----- 8. Project Styles -----
+      -------------------------------
+  */
+  /*
+      -------------------------------
+      ----- 9. Skills Styles -----
+      -------------------------------
+  */
+  /*
+      -------------------------------
+      ----- 10. Contact Styles -----
+      -------------------------------
+  */
+  /*
+      ---------------------------------------
+      ----- 11. Optional Section Styles -----
+      ---------------------------------------
+  */
+  /*
+      -----------------------------
+      ----- 12. Media Queries -----
+      -----------------------------
+  */
 }
 #lead-down span {
   cursor: pointer;
@@ -364,8 +600,789 @@ footer {
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  border: 3px solid #8bbad7;
+  padding: 15px;
+  border-radius: 3px;
+  text-align: left;
+}
+@media only screen and (max-width: 750px) {
+  #lead-down span #experience-timeline:before, #lead-down span #experience-timeline:after {
+    left: 23px;
+  }
+  #lead-down span .vtimeline-date {
+    width: auto;
+    text-align: left;
+    position: relative;
+    margin-bottom: 15px;
+    display: block;
+    margin-left: 70px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #e7f2f8;
+    color: #26536f;
+  }
+  #lead-down span .vtimeline-icon {
+    margin-left: 0;
+  }
+  #lead-down span .vtimeline-content {
+    margin-left: 70px;
+  }
+}
+@media only screen and (max-width: 992px) {
+  #lead-down span #lead {
+    height: auto;
+    min-height: auto;
+    max-height: auto;
+    padding: 100px 15px;
+  }
+  #lead-down span #lead-content {
+    position: relative;
+    transform: none;
+    left: auto;
+    top: auto;
+  }
+  #lead-down span #lead-content h1 {
+    font-size: 3em;
+  }
+  #lead-down span #lead-content h2 {
+    font-size: 1.75em;
+  }
+  #lead-down span #lead-content ul {
+    display: inline-block;
+    text-align: center;
+    padding: 10px;
+    margin: 0;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+  #lead-down span #lead-content li {
+    display: inline-block;
+  }
+  #lead-down span #lead-content a {
+    display: block;
+    padding: 10px 20px;
+    color: #b7dedd;
+    font-size: 1.5em;
+  }
+  #lead-down span #lead-content a:hover {
+    color: #26536f;
+    text-decoration: none;
+    background: #eee;
+    border-radius: 4px;
+  }
+  #lead-down span #lead-content a:focus {
+    color: #3a7ea8;
+    text-decoration: none;
+  }
+  #lead-down span #about {
+    text-align: center;
+  }
+  #lead-down span #about p {
+    text-align: left;
+  }
+}
+#lead-down span h3 {
+  font-size: 1.5em;
+  font-weight: 300;
+  color: #374054;
+  display: inline-block;
+  margin: 0;
+}
+#lead-down span h4 {
+  font-size: 1.2em;
+  font-weight: 300;
+  color: #7e8890;
+  margin: 0 0 15px 0;
+}
+#lead-down span p {
+  color: #74808a;
+  font-size: 0.9em;
+  margin: 0;
+}
+#lead-down .vtimeline-point {
+  position: relative;
+  display: block;
+  margin-bottom: 30px;
+}
+#lead-down .vtimeline-icon {
+  position: relative;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  background: #3a7ea8;
+  border-radius: 50%;
+  float: left;
+  z-index: 99;
+  margin-left: 280px;
+}
+#lead-down .vtimeline-icon i {
+  display: block;
+  font-size: 2em;
+  margin-top: 10px;
+}
+#lead-down .vtimeline-date {
+  width: 260px;
+  text-align: right;
+  position: absolute;
+  left: 0;
+  top: 10px;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #26536f;
+}
+#lead-down #education {
+  padding: 50px 15px 20px 15px;
+  border-bottom: 1px solid #dcd9d9;
   text-align: center;
+}
+#lead-down #education h2 {
+  color: #374054;
+  margin-bottom: 50px;
+}
+#lead-down #publications,
+#lead-down #academic-service {
+  padding: 50px 15px 20px 15px;
+  border-bottom: 1px solid #dcd9d9;
+  text-align: center;
+}
+#lead-down #publications h2,
+#lead-down #academic-service h2 {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 50px;
+  color: #374054;
+}
+#lead-down #publications .education-block.thesis-highlight {
+  position: relative;
+  padding: 24px 28px;
+  border: 1px solid #f0c7b8;
+  border-left: 6px solid #c45f45;
+  background: #fff4ef;
+  box-shadow: 0 4px 16px rgba(150, 70, 48, 0.12);
+}
+#lead-down #publications .education-block.thesis-highlight .education-date {
+  align-self: flex-start;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: #c45f45;
+  color: #fff;
+  font-size: 0.76em;
+  letter-spacing: 0.04em;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 12px;
+  color: #374054;
+  font-size: 1.2em;
+  line-height: 1.4;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight {
+  position: relative;
+  padding: 24px 28px;
+  border: 1px solid #f0c7b8;
+  border-left: 6px solid #c45f45;
+  background: #fff4ef;
+  box-shadow: 0 4px 16px rgba(150, 70, 48, 0.12);
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight .education-date {
+  align-self: flex-start;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: #c45f45;
+  color: #fff;
+  font-size: 0.76em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight h3 {
+  color: #8d3928;
+  font-size: 1.28em;
+  font-weight: 700;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight h3:before {
+  color: #c45f45;
+  content: "\f02d";
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight h4 {
+  color: #a64b36;
+  font-weight: 700;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight .thesis-summary {
+  display: block;
+  margin-top: 12px;
+  color: #74808a;
+  font-size: 0.94em;
+  line-height: 1.65;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight a {
+  border-color: #c45f45;
+  background: #c45f45;
+  color: #fff;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight a:before {
+  margin-right: 7px;
+  font-family: FontAwesome;
+  content: "\f08e";
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block.thesis-highlight a:hover {
+  border-color: #a64b36;
+  background: #a64b36;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block {
+  max-width: 900px;
+  padding: 20px 24px;
+  border: 1px solid #dceaf2;
+  border-left: 4px solid #3a7ea8;
+  background: #f8fbfd;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block:hover {
+  box-shadow: 0 4px 14px rgba(55, 64, 84, 0.1);
+  transform: translateY(-2px);
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block .col-md-20 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block .education-date {
+  align-self: flex-start;
+  float: none;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: #e7f2f8;
+  color: #26536f;
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block h3 {
+  display: block;
+  float: none;
+  position: relative;
+  padding-left: 30px;
+  color: #374054;
+  font-size: 1.12em;
+  line-height: 1.45;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block h3:before {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: #3a7ea8;
+  font-family: FontAwesome;
+  font-size: 0.9em;
+  content: "\f0f6";
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block h4 {
+  clear: none;
+  margin: 12px 0 0;
+  color: #52748a;
+  font-size: 0.92em;
+  font-weight: 500;
+  line-height: 1.5;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block a {
+  display: inline-flex;
+  float: none;
+  align-items: center;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid #d4e5ee;
+  border-radius: 3px;
+  background: #f1f8fb;
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block a:hover {
+  border-color: #8db8cf;
+  background: #e5f1f7;
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block a[href*=arxiv]:before {
+  margin-right: 6px;
+  font-family: FontAwesome;
+  content: "\f1c1";
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block a[href*="doi.org"]:before {
+  margin-right: 6px;
+  font-family: FontAwesome;
+  content: "\f08e";
+}
+#lead-down #publications .education-block.thesis-highlight .education-date #publications .education-block a[href$=".bib"]:before {
+  margin-right: 6px;
+  font-family: FontAwesome;
+  content: "\f1c9";
+}
+#lead-down #publications .education-block.thesis-highlight h3 i,
+#lead-down #publications .education-block.thesis-highlight h3 .service-logo-link {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 56px;
+}
+#lead-down #publications .education-block.thesis-highlight h3 i {
+  color: #3a7ea8;
+  text-align: center;
+  font-size: 1.5em;
+}
+#lead-down #publications .education-block.thesis-highlight .service-logo-link {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+  transition: transform 0.2s ease;
+}
+#lead-down #publications .education-block.thesis-highlight .service-logo-link:hover {
+  transform: scale(1.06);
+  background: transparent;
+}
+#lead-down #publications .education-block.thesis-highlight .service-logo-link:focus-visible {
+  outline: 2px solid #3a7ea8;
+  outline-offset: 3px;
+}
+#lead-down #publications .education-block.thesis-highlight .service-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+  border: 1px solid #dcd9d9;
+  border-radius: 3px;
+  background: #fff;
+}
+#lead-down #publications .education-block.thesis-highlight h3 span {
+  float: none;
+  flex: 1;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+#lead-down #publications .education-block.thesis-highlight p {
+  font-size: 1em;
+  line-height: 1.6;
+}
+#lead-down #publications .education-block.thesis-highlight a {
+  display: inline-block;
+  float: none;
+  margin: 12px 0 0;
+  padding: 5px 10px;
+  border: 1px solid #dcd9d9;
+  border-radius: 3px;
+  background: #fff;
+  font-size: 0.88em;
+  text-decoration: none;
+}
+#lead-down #publications .education-block.thesis-highlight a:hover {
+  border-color: #3a7ea8;
+  background: #f2f2f5;
+}
+@media only screen and (max-width: 480px) {
+  #lead-down #academic-service .education-block {
+    padding: 16px;
+  }
+  #lead-down #academic-service .education-block h3 {
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 1.05em;
+  }
+  #lead-down #academic-service .education-block h3 i,
+  #lead-down #academic-service .education-block h3 .service-logo-link {
+    flex-basis: 56px;
+    width: 56px;
+    height: 46px;
+  }
+}
+#lead-down .education-block {
+  max-width: 900px;
+  margin: 0 auto 30px auto;
+  padding-bottom: 30px;
+  padding-top: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+  border: 1px solid #dcd9d9;
+  text-align: left;
+}
+#lead-down .education-block h3 {
+  font-weight: 500;
+  float: left;
+  margin: 0;
+  color: #26536f;
+}
+#lead-down .education-block a {
+  font-weight: 500;
+  float: left;
+  margin: 0;
+  color: #3a7ea8;
+  margin-bottom: 15px;
+  padding-right: 20px;
+}
+#lead-down .education-block span {
+  color: #74808a;
+  float: right;
+  font-size: 0.8em;
+}
+#lead-down .education-block h4 {
+  color: #74808a;
+  clear: both;
+  font-weight: 500;
+  margin: 0 0 15px 0;
+}
+#lead-down .education-block p, #lead-down .education-block ul {
+  margin: 0;
+  color: #74808a;
+  font-size: 0.9em;
+}
+#lead-down .education-block ul {
+  padding: 0 0 0 15px;
+}
+#lead-down #projects {
+  padding: 50px 15px;
+  border-bottom: 1px solid #dcd9d9;
+  text-align: center;
+}
+#lead-down #projects h2 {
+  color: #374054;
+  margin-bottom: 50px;
+}
+#lead-down .project {
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+  align-items: stretch;
+  max-width: 1000px;
+  margin: 0 auto 30px auto;
+  border: 1px solid #dcd9d9;
+  border-radius: 4px;
+  background: #fff;
+  text-align: left;
+}
+#lead-down .project-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  padding: 20px;
+  background: #f2f2f5;
+}
+#lead-down .project-image img {
+  display: block;
+  width: auto;
+  max-width: 100% !important;
+  max-height: 240px;
+  height: auto;
+  object-fit: contain;
+}
+#lead-down .project-info {
+  min-width: 0;
+  padding: 24px 28px;
+}
+#lead-down .project-info h3 {
+  font-size: 1.25em;
+  font-weight: 500;
+  color: #374054;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+#lead-down .project-info p {
+  color: #74808a;
+  margin: 0 0 10px;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+#lead-down .project-info a {
+  color: #26536f;
+  font-size: 0.92em;
+  font-weight: 500;
+  line-height: 1.6;
+}
+#lead-down .no-image {
+  grid-template-columns: 1fr;
+}
+#lead-down .no-image .project-info {
+  padding: 24px 28px;
+}
+#lead-down #more-projects {
+  display: none;
+}
+#lead-down #skills {
+  padding: 50px 15px;
+  text-align: center;
+}
+#lead-down #skills h2 {
+  color: #374054;
+  margin-bottom: 50px;
+}
+#lead-down #skills ul {
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 800px;
+}
+#lead-down #skills li {
+  display: inline-block;
+  margin: 7px;
+  padding: 5px 10px;
+  color: #374054;
+  background: #e4e4ea;
+  list-style: none;
+  cursor: default;
+  font-size: 1.2em;
+}
+#lead-down #contact {
+  padding: 50px 15px;
+  background: #3a7ea8;
+  text-align: center;
+}
+#lead-down #contact h2 {
+  margin: 0 0 15px 0;
+  color: #fff;
+  font-weight: 500;
+}
+#lead-down #contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+#lead-down #contact-form input, #lead-down #contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border-radius: 4px;
+  border: none;
+  margin-bottom: 10px;
+  background: #26536f;
+  color: #fff;
+  transition: 0.5s ease all;
+}
+#lead-down #contact-form input::-webkit-input-placeholder, #lead-down #contact-form textarea::-webkit-input-placeholder {
+  color: #fff;
+}
+#lead-down #contact-form input:-moz-placeholder, #lead-down #contact-form textarea:-moz-placeholder {
+  color: #fff;
+  opacity: 1;
+}
+#lead-down #contact-form input::-moz-placeholder, #lead-down #contact-form textarea::-moz-placeholder {
+  color: #fff;
+  opacity: 1;
+}
+#lead-down #contact-form input:-ms-input-placeholder, #lead-down #contact-form textarea:-ms-input-placeholder {
+  color: #fff;
+}
+#lead-down #contact-form input:focus, #lead-down #contact-form textarea:focus {
+  outline: none;
+  background: #193749;
+}
+#lead-down #contact-form textarea {
+  height: 150px;
+  resize: none;
+}
+#lead-down #contact-form button {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border-radius: 4px;
+  padding: 5px 10px;
+  border: none;
+  color: #3a7ea8;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: 0.5s ease all;
+}
+#lead-down #contact-form button:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+}
+#lead-down .optional-section {
+  padding: 50px 15px;
+  text-align: center;
+  border-top: 1px solid #dcd9d9;
+}
+#lead-down .optional-section h2 {
+  color: #374054;
+}
+#lead-down .optional-section-block {
+  max-width: 700px;
+  margin: 0 auto 30px auto;
+  padding: 15px;
+  border: 1px solid #dcd9d9;
+  background: #fff;
+  text-align: left;
+}
+#lead-down .optional-section-block h3 {
+  font-weight: 500;
+  margin: 0 0 15px 0;
+  color: #374054;
+}
+#lead-down .optional-section-block h4 {
+  color: #74808a;
+  clear: both;
+  font-weight: 500;
+  margin: 0 0 15px 0;
+}
+#lead-down .optional-section-block p, #lead-down .optional-section-block ul {
+  margin: 0 0 15px 0;
+  color: #74808a;
+  font-size: 0.9em;
+}
+#lead-down .optional-section-block ul {
+  padding: 0 0 0 15px;
+}
+@media only screen and (max-width: 750px) {
+  #lead-down #experience-timeline:before, #lead-down #experience-timeline:after {
+    left: 23px;
+  }
+  #lead-down .vtimeline-date {
+    width: auto;
+    text-align: left;
+    position: relative;
+    margin-bottom: 15px;
+    display: block;
+    margin-left: 70px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #e7f2f8;
+    color: #26536f;
+  }
+  #lead-down .vtimeline-icon {
+    margin-left: 0;
+  }
+  #lead-down .vtimeline-content {
+    margin-left: 70px;
+  }
+}
+@media only screen and (max-width: 992px) {
+  #lead-down #lead {
+    height: auto;
+    min-height: auto;
+    max-height: auto;
+    padding: 100px 15px;
+  }
+  #lead-down #lead-content {
+    position: relative;
+    transform: none;
+    left: auto;
+    top: auto;
+  }
+  #lead-down #lead-content h1 {
+    font-size: 3em;
+  }
+  #lead-down #lead-content h2 {
+    font-size: 1.75em;
+  }
+  #lead-down #lead-content ul {
+    display: inline-block;
+    text-align: center;
+    padding: 10px;
+    margin: 0;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+  #lead-down #lead-content li {
+    display: inline-block;
+  }
+  #lead-down #lead-content a {
+    display: block;
+    padding: 10px 20px;
+    color: #b7dedd;
+    font-size: 1.5em;
+  }
+  #lead-down #lead-content a:hover {
+    color: #26536f;
+    text-decoration: none;
+    background: #eee;
+    border-radius: 4px;
+  }
+  #lead-down #lead-content a:focus {
+    color: #3a7ea8;
+    text-decoration: none;
+  }
+  #lead-down #about {
+    text-align: center;
+  }
+  #lead-down #about p {
+    text-align: left;
+  }
+}
+@media only screen and (max-width: 768px) {
+  #lead-down {
+    border: 3px solid #8bbad7;
+    text-align: center;
+  }
+  #lead-down header {
+    position: fixed;
+    display: none;
+    z-index: 999;
+    animation: none;
+    bottom: 0;
+    height: 100%;
+  }
+  #lead-down #mobile-menu-open, #lead-down #mobile-menu-close {
+    display: block;
+  }
+  #lead-down #menu {
+    height: 100%;
+    overflow-y: auto;
+    box-shadow: none;
+    border-radius: 0;
+    width: 100%;
+  }
+  #lead-down #menu li {
+    display: block;
+    margin-bottom: 10px;
+  }
+  #lead-down #lead-content h1 {
+    font-size: 2em;
+  }
+  #lead-down #lead-content h2 {
+    font-size: 1.3em;
+  }
+  #lead-down #lead-content ul {
+    display: inline-block;
+    text-align: center;
+    padding: 10px;
+    margin: 0;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+  #lead-down #lead-content li {
+    display: inline-block;
+  }
+  #lead-down #lead-content a {
+    display: block;
+    padding: 10px 20px;
+    color: #b7dedd;
+    font-size: 1.5em;
+  }
+  #lead-down #lead-content a:hover {
+    color: #26536f;
+    text-decoration: none;
+    background: #eee;
+    border-radius: 4px;
+  }
+  #lead-down #lead-content a:focus {
+    color: #3a7ea8;
+    text-decoration: none;
+  }
+  #lead-down #lead-down {
+    display: none;
+  }
+  #lead-down #about p {
+    grid-template-columns: minmax(0, 1fr) 150px;
+    gap: 18px;
+  }
+  #lead-down #about img {
+    max-width: 150px;
+  }
+  #lead-down .education-block h3, #lead-down .education-block span {
+    float: none;
+  }
 }
 #lead-down i {
   animation: pulsate 1.5s ease;
@@ -390,26 +1407,33 @@ footer {
     ---------------------------
 */
 #about {
-  padding: 75px 15px;
+  padding: 64px 15px;
   border-bottom: 1px solid #dcd9d9;
+  background: #fff;
 }
 #about h2 {
+  margin-top: 0;
   color: #374054;
 }
 #about p {
-  color: #74808a;
-  margin: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 190px);
   align-items: center;
-}
-#about .content-wrapper {
-  display: flex;
+  gap: 28px;
+  margin: 0;
+  color: #74808a;
+  font-size: 1.02em;
+  line-height: 1.75;
 }
 #about img {
-  margin-right: 5%;
-  max-width: 30%;
-  margin-left: 10%;
-  border: 2px solid #3a7ea8; /* Add a solid border around the image with red color */
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  margin: 0;
+  border: 2px solid #dceaf2;
+  border-radius: 4px;
+  box-shadow: 0 5px 16px rgba(38, 83, 111, 0.12);
 }
 
 /*
@@ -419,100 +1443,108 @@ footer {
 */
 #experience {
   padding: 50px 15px;
-  text-align: center;
   border-bottom: 1px solid #dcd9d9;
+  text-align: center;
 }
 #experience h2 {
   color: #374054;
 }
 
 #experience-timeline {
-  margin: 30px auto 0 auto;
   position: relative;
   max-width: 1000px;
+  margin: 30px auto 0;
 }
 #experience-timeline:before {
   position: absolute;
-  content: "";
   top: 0;
   bottom: 0;
   left: 303px;
-  right: auto;
-  height: 100%;
-  width: 3px;
-  background: #3a7ea8;
   z-index: 0;
+  width: 3px;
+  height: 100%;
+  background: #3a7ea8;
+  content: "";
 }
 #experience-timeline:after {
   position: absolute;
-  content: "";
-  width: 3px;
-  height: 40px;
-  background: #3a7ea8;
-  background: linear-gradient(to bottom, #3a7ea8, rgba(58, 126, 168, 0));
   top: 100%;
   left: 303px;
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(to bottom, #3a7ea8, rgba(58, 126, 168, 0));
+  content: "";
 }
 
 .vtimeline-content {
   margin-left: 350px;
-  background: #fff;
-  border: 1px solid #e6e6e6;
-  padding: 15px;
-  border-radius: 3px;
+  padding: 18px 20px;
+  border: 1px solid #dceaf2;
+  border-left: 4px solid #3a7ea8;
+  border-radius: 4px;
+  background: #f8fbfd;
+  box-shadow: 0 2px 8px rgba(38, 83, 111, 0.05);
   text-align: left;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.vtimeline-content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(38, 83, 111, 0.1);
 }
 .vtimeline-content h3 {
-  font-size: 1.5em;
-  font-weight: 300;
-  color: #374054;
   display: inline-block;
-  margin: 0;
+  margin: 0 0 4px;
+  color: #374054;
+  font-size: 1.25em;
+  font-weight: 500;
+  line-height: 1.35;
 }
 .vtimeline-content h4 {
-  font-size: 1.2em;
-  font-weight: 300;
-  color: #7e8890;
-  margin: 0 0 15px 0;
+  margin: 0 0 10px;
+  color: #26536f;
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.45;
 }
 .vtimeline-content p {
+  margin: 0;
   color: #74808a;
   font-size: 0.9em;
-  margin: 0;
+  line-height: 1.6;
 }
 
 .vtimeline-point {
   position: relative;
   display: block;
-  vertical-align: top;
   margin-bottom: 30px;
 }
 
 .vtimeline-icon {
   position: relative;
-  color: #fff;
+  z-index: 99;
+  float: left;
   width: 50px;
   height: 50px;
-  background: #3a7ea8;
-  border-radius: 50%;
-  float: left;
-  z-index: 99;
   margin-left: 280px;
+  border-radius: 50%;
+  background: #3a7ea8;
+  color: #fff;
 }
 .vtimeline-icon i {
   display: block;
-  font-size: 2em;
   margin-top: 10px;
+  font-size: 2em;
 }
 
 .vtimeline-date {
-  width: 260px;
-  text-align: right;
   position: absolute;
-  left: 0;
   top: 10px;
-  font-weight: 300;
-  color: #374054;
+  left: 0;
+  width: 260px;
+  color: #26536f;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: right;
 }
 
 /*
@@ -521,453 +1553,370 @@ footer {
     -------------------------------
 */
 #education {
-  padding: 50px 15px 20px 15px;
+  padding: 50px 15px 20px;
   border-bottom: 1px solid #dcd9d9;
   text-align: center;
 }
 #education h2 {
-  color: #374054;
   margin-bottom: 50px;
+  color: #374054;
 }
 
-.education-block {
+/* Academic Service: distinct section, centered heading, aligned logo cards. */
+#academic-service {
+  display: block;
+  clear: both;
+  margin-top: 0;
+  padding: 68px 15px 42px;
+  border-top: 3px solid #dceaf2;
+  border-bottom: 1px solid #dcd9d9;
+  background: #f2f2f5;
+  text-align: center;
+}
+#academic-service > h2.heading {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 42px;
+  color: #374054;
+  text-align: center;
+}
+#academic-service .container {
+  width: 100%;
   max-width: 900px;
-  margin: 0 auto 30px auto;
-  padding-bottom: 30px;
-  padding-top: 10px;
-  padding-left: 20px;
-  padding-right: 20px;
-  border: 1px solid #dcd9d9;
+}
+#academic-service .row {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+}
+#academic-service .education-block {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  border: 1px solid #dceaf2;
+  border-left: 4px solid #3a7ea8;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(38, 83, 111, 0.05);
   text-align: left;
 }
-.education-block h3 {
-  font-weight: 500;
-  float: left;
-  margin: 0;
-  color: #26536f;
-}
-.education-block a {
-  font-weight: 500;
-  float: left;
-  margin: 0;
-  color: #3a7ea8;
-  margin-bottom: 15px;
-  padding-right: 20px;
-}
-.education-block span {
-  color: #74808a;
-  float: right;
-  font-size: 0.8em;
-}
-.education-block h4 {
-  color: #74808a;
-  clear: both;
-  font-weight: 500;
-  margin: 0 0 15px 0;
-}
-.education-block p, .education-block ul {
-  margin: 0;
-  color: #74808a;
-  font-size: 0.9em;
-}
-.education-block ul {
-  padding: 0 0 0 15px;
-}
-
-/*
-    -------------------------------
-    ----- 8. Project Styles -----
-    -------------------------------
-*/
-#projects {
-  padding: 50px 15px;
-  border-bottom: 1px solid #dcd9d9;
-  text-align: center;
-}
-#projects h2 {
+#academic-service .education-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 12px;
   color: #374054;
-  margin-bottom: 50px;
+  font-size: 1.12em;
+  font-weight: 500;
+  line-height: 1.4;
 }
-
-.project {
-  position: relative;
-  max-width: 1200px;
-  margin: 0 auto 30px auto;
-  overflow: hidden;
-  background: #fff;
-  border-radius: 1px;
+#academic-service .education-block h3 span {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
-
-.project-image {
-  float: left;
-}
-
-.project-info {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  margin-left: 300px;
-  padding: 15px;
-}
-.project-info h3 {
-  font-size: 1.3em;
-  font-weight: 300;
-  color: #374054;
-  margin: 0 0 15px 0;
-}
-.project-info p {
-  color: #74808a;
-  margin: 0 0 8px 0;
-  font-size: 0.87em;
-}
-.project-info a {
-  font-size: 0.87em;
-}
-
-.no-image .project-info {
-  position: relative;
-  margin: 0;
-  padding: 30px 15px;
-  transform: none;
-}
-
-#more-projects {
-  display: none;
-}
-
-/*
-    -------------------------------
-    ----- 9. Skills Styles -----
-    -------------------------------
-*/
-#skills {
-  padding: 50px 15px;
-  text-align: center;
-}
-#skills h2 {
-  color: #374054;
-  margin-bottom: 50px;
-}
-#skills ul {
+#academic-service .education-block .service-logo-link {
   display: block;
-  margin: 0 auto;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 56px;
+  margin: 0;
   padding: 0;
-  max-width: 800px;
+  border: 0;
+  background: transparent;
+  line-height: 0;
 }
-#skills li {
-  display: inline-block;
-  margin: 7px;
-  padding: 5px 10px;
-  color: #374054;
-  background: #e4e4ea;
-  list-style: none;
-  cursor: default;
-  font-size: 1.2em;
+#academic-service .education-block .service-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border: 1px solid #dcd9d9;
+  border-radius: 3px;
+  background: #fff;
+  object-fit: contain;
+}
+#academic-service .education-block p {
+  margin: 0;
+  color: #74808a;
+  font-size: 0.95em;
+  line-height: 1.6;
 }
 
-/*
-    -------------------------------
-    ----- 10. Contact Styles -----
-    -------------------------------
-*/
+/* Restore the contact band independently of the malformed legacy selectors. */
 #contact {
-  padding: 50px 15px;
+  position: relative;
+  z-index: 1;
+  display: block;
+  clear: both;
+  width: 100%;
+  margin: 0;
+  padding: 52px 15px;
   background: #3a7ea8;
   text-align: center;
 }
 #contact h2 {
-  margin: 0 0 15px 0;
+  margin: 0;
   color: #fff;
+  font-size: 1.7em;
   font-weight: 500;
 }
-
-#contact-form {
-  max-width: 500px;
-  margin: 0 auto;
+#contact h2 a {
+  display: inline-block;
+  color: #fff !important;
+  text-decoration: none;
 }
-#contact-form input, #contact-form textarea {
-  display: block;
-  width: 100%;
-  padding: 10px;
-  border-radius: 4px;
-  border: none;
-  margin-bottom: 10px;
-  background: #26536f;
-  color: #fff;
-  transition: 0.5s ease all;
-}
-#contact-form input::-webkit-input-placeholder, #contact-form textarea::-webkit-input-placeholder {
-  color: #fff;
-}
-#contact-form input:-moz-placeholder, #contact-form textarea:-moz-placeholder {
-  color: #fff;
-  opacity: 1;
-}
-#contact-form input::-moz-placeholder, #contact-form textarea::-moz-placeholder {
-  color: #fff;
-  opacity: 1;
-}
-#contact-form input:-ms-input-placeholder, #contact-form textarea:-ms-input-placeholder {
-  color: #fff;
-}
-#contact-form input:focus, #contact-form textarea:focus {
-  outline: none;
-  background: #193749;
-}
-#contact-form textarea {
-  height: 150px;
-  resize: none;
-}
-#contact-form button {
-  display: block;
-  width: 100%;
-  background: #fff;
-  border-radius: 4px;
-  padding: 5px 10px;
-  border: none;
-  color: #3a7ea8;
-  font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-  transition: 0.5s ease all;
-}
-#contact-form button:hover {
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+#contact h2 a:hover,
+#contact h2 a:focus {
+  color: #e7f2f8 !important;
+  text-decoration: underline;
 }
 
-/*
-    ---------------------------------------
-    ----- 11. Optional Section Styles -----
-    ---------------------------------------
-*/
-.optional-section {
-  padding: 50px 15px;
-  text-align: center;
-  border-top: 1px solid #dcd9d9;
-}
-.optional-section h2 {
-  color: #374054;
-}
-
-.optional-section-block {
-  max-width: 700px;
-  margin: 0 auto 30px auto;
-  padding: 15px;
-  border: 1px solid #dcd9d9;
-  background: #fff;
-  text-align: left;
-}
-.optional-section-block h3 {
-  font-weight: 500;
-  margin: 0 0 15px 0;
-  color: #374054;
-}
-.optional-section-block h4 {
-  color: #74808a;
-  clear: both;
-  font-weight: 500;
-  margin: 0 0 15px 0;
-}
-.optional-section-block p, .optional-section-block ul {
-  margin: 0 0 15px 0;
-  color: #74808a;
-  font-size: 0.9em;
-}
-.optional-section-block ul {
-  padding: 0 0 0 15px;
+@media only screen and (max-width: 480px) {
+  #academic-service {
+    padding: 48px 15px 30px;
+  }
+  #academic-service > h2.heading {
+    margin-bottom: 30px;
+  }
+  #academic-service .education-block {
+    padding: 16px;
+  }
+  #academic-service .education-block h3 {
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 1em;
+  }
+  #academic-service .education-block .service-logo-link {
+    flex-basis: 56px;
+    width: 56px;
+    height: 46px;
+  }
 }
 
-/*
-    -----------------------------
-    ----- 12. Media Queries -----
-    -----------------------------
-*/
-@media only screen and (max-width: 750px) {
-  #experience-timeline:before, #experience-timeline:after {
+/* Mobile layout overrides for the lead, About, and Education sections. */
+@media only screen and (max-width: 768px) {
+  #lead {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 96px 18px 54px;
+  }
+  #lead-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0;
+    transform: none;
+  }
+  #lead-content h1 {
+    font-size: 2em;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  #lead-content h2 {
+    margin: 12px 0 8px;
+    font-size: 1.15em;
+    line-height: 1.4;
+  }
+  #lead-content ul {
+    padding: 6px 0;
+  }
+  #lead-content a {
+    padding: 8px 12px;
+    font-size: 1.35em;
+  }
+
+  #about {
+    padding: 42px 18px;
+  }
+  #about .container {
+    width: 100%;
+  }
+  #about .row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+  }
+  #about .col-md-4,
+  #about .col-md-8 {
+    width: 100%;
+    padding: 0;
+  }
+  #about h2.heading {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    text-align: center;
+  }
+  #about p {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 18px;
+    font-size: 0.98em;
+    line-height: 1.65;
+  }
+  #about img {
+    width: 140px;
+    max-width: 100%;
+  }
+
+  #education {
+    padding: 42px 18px 24px;
+  }
+  #education h2.heading {
+    margin-bottom: 32px;
+  }
+  #experience-timeline {
+    width: 100%;
+    margin-top: 20px;
+    padding-left: 0;
+  }
+  #experience-timeline:before,
+  #experience-timeline:after {
     left: 23px;
   }
   .vtimeline-date {
-    width: auto;
-    text-align: left;
     position: relative;
-    margin-bottom: 15px;
+    top: auto;
+    left: auto;
     display: block;
-    margin-left: 70px;
+    width: auto;
+    margin: 0 0 12px 70px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #e7f2f8;
+    color: #26536f;
+    text-align: left;
   }
   .vtimeline-icon {
     margin-left: 0;
   }
   .vtimeline-content {
+    width: auto;
+    min-width: 0;
     margin-left: 70px;
+    padding: 15px 16px;
+  }
+  .vtimeline-content h3 {
+    font-size: 1.1em;
+    line-height: 1.35;
+  }
+  .vtimeline-content h4 {
+    font-size: 0.95em;
   }
 }
-@media only screen and (max-width: 992px) {
+
+@media only screen and (max-width: 480px) {
   #lead {
-    height: auto;
-    min-height: auto;
-    max-height: auto;
-    padding: 100px 15px;
-  }
-  #lead-content {
-    position: relative;
-    transform: none;
-    left: auto;
-    top: auto;
+    padding: 82px 16px 40px;
   }
   #lead-content h1 {
-    font-size: 3em;
+    font-size: 1.7em;
   }
   #lead-content h2 {
-    font-size: 1.75em;
-  }
-  #lead-content ul {
-    display: inline-block;
-    text-align: center;
-    padding: 10px;
-    margin: 0;
-    border-bottom-right-radius: 4px;
-    border-bottom-left-radius: 4px;
-  }
-  #lead-content li {
-    display: inline-block;
+    font-size: 1.02em;
   }
   #lead-content a {
-    display: block;
-    padding: 10px 20px;
-    color: #b7dedd;
-    font-size: 1.5em;
-  }
-  #lead-content a:hover {
-    color: #26536f;
-    text-decoration: none;
-    background: #eee;
-    border-radius: 4px;
-  }
-  #lead-content a:focus {
-    color: #3a7ea8;
-    text-decoration: none;
+    padding: 7px 10px;
+    font-size: 1.2em;
   }
   #about {
-    text-align: center;
+    padding: 34px 16px;
   }
   #about p {
-    text-align: left;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
-  
+  #about img {
+    justify-self: center;
+    width: 132px;
+  }
+  #education {
+    padding: 34px 16px 20px;
+  }
+  #experience-timeline:before,
+  #experience-timeline:after {
+    left: 19px;
+  }
+  .vtimeline-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .vtimeline-icon i {
+    margin-top: 8px;
+    font-size: 1.7em;
+  }
+  .vtimeline-date,
+  .vtimeline-content {
+    margin-left: 58px;
+  }
+  .vtimeline-content {
+    padding: 13px;
+  }
+  .vtimeline-content h3,
+  .vtimeline-content h4,
+  .vtimeline-content p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
+
 @media only screen and (max-width: 768px) {
   header {
     position: fixed;
+    inset: 0;
     display: none;
-    z-index: 999;
-    animation: none;
-    bottom: 0;
     height: 100%;
+    overflow-y: auto;
+    background: #fff;
+    animation: none;
+    z-index: 999;
   }
-  #mobile-menu-open, #mobile-menu-close {
+  header.active {
     display: block;
   }
   #menu {
-    height: 100%;
-    overflow-y: auto;
-    box-shadow: none;
-    border-radius: 0;
+    display: block;
     width: 100%;
+    min-height: 100%;
+    padding: 56px 16px 24px;
+    border-radius: 0;
+    box-shadow: none;
   }
   #menu li {
     display: block;
-    margin-bottom: 10px;
+    margin: 0 0 8px;
   }
-  #lead-content h1 {
-    font-size: 2em;
+  #menu a {
+    padding: 12px 14px;
   }
-  #lead-content h2 {
-    font-size: 1.3em;
-  }
-  #lead-content ul {
-    display: inline-block;
-    text-align: center;
-    padding: 10px;
-    margin: 0;
-    border-bottom-right-radius: 4px;
-    border-bottom-left-radius: 4px;
-  }
-  #lead-content li {
-    display: inline-block;
-  }
-  #lead-content a {
+  #mobile-menu-open {
     display: block;
-    padding: 10px 20px;
-    color: #b7dedd;
-    font-size: 1.5em;
+    z-index: 1001;
   }
-  #lead-content a:hover {
-    color: #26536f;
-    text-decoration: none;
-    background: #eee;
-    border-radius: 4px;
+  #mobile-menu-close {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1002;
+    display: none;
   }
-  #lead-content a:focus {
-    color: #3a7ea8;
-    text-decoration: none;
+  header.active #mobile-menu-close {
+    display: block;
+  }
+  body.active #mobile-menu-open {
+    display: none;
   }
   #lead-down {
     display: none;
-  }
-  .education-block h3, .education-block span {
-    float: none;
-  }
-  .project-image {
-    display: none;
-  }
-  .project-info {
-    position: relative;
-    margin: 0;
-    padding: 30px 15px;
-    top: auto;
-    transform: none;
-  }
-  footer {
-    text-align: center;
-  }
-  .social {
-    text-align: center;
+    border: 0;
   }
 }
-@media only screen and (max-width: 480px) {
-  #lead-content h1 {
-    font-size: 1.5em;
-  }
-  #lead-content h2 {
-    font-size: 1em;
-  }
-  #lead-content a {
-    font-size: 2em;
-  }
-  #lead-content ul {
-    display: inline-block;
-    text-align: center;
-    padding: 10px;
-    margin: 0;
-    border-bottom-right-radius: 4px;
-    border-bottom-left-radius: 4px;
-  }
-  #lead-content li {
-    display: inline-block;
-  }
-  #lead-content a {
-    display: block;
-    padding: 10px 20px;
-    color: #b7dedd;
-    font-size: 1.5em;
-  }
-  #lead-content a:hover {
-    color: #26536f;
-    text-decoration: none;
-    background: #eee;
-    border-radius: 4px;
-  }
-  #lead-content a:focus {
-    color: #3a7ea8;
-    text-decoration: none;
-  }
-}/*# sourceMappingURL=styles.css.map */

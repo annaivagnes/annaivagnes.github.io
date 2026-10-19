@@ -33,8 +33,13 @@
             <li>
                 <a href="#publications">Publications</a>
             </li>
+            <!-- Research Projects is temporarily hidden; the section remains below in an HTML comment.
             <li>
                 <a href="#projects">Research projects</a>
+            </li>
+            -->
+            <li>
+            <a href="#academic-service">Academic Service</a>
             </li>
             <li>
                 <a href="#contact">Contact</a>
@@ -63,6 +68,9 @@
                         </li>
                         <li>
                             <a href="mailto:anna.ivagnes@sissa.it" target="_blank"><i class="fa fa-envelope" aria-hidden="true"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://scholar.google.com/citations?user=xLE1j4IAAAAJ&amp;hl=it&amp;oi=ao" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa fa-graduation-cap" aria-hidden="true"></i></a>
                         </li>
                 </div>
             </div>
@@ -100,7 +108,7 @@
     </div>
     <!-- End #about -->
 
-    <div id="experience" class="background-alt">
+    <div id="education" class="background-alt">
         <h2 class="heading">Education</h2>
         <div id="experience-timeline">
             <div data-date="October 2026 - Now">
@@ -170,8 +178,22 @@
         </div>
     </div>
     <!-- End #experience -->
-    <div id="publications">
+    <div id="publications" class="background-alt"> 
         <h2 class="heading">Publications</h2>
+        <div class="education-block thesis-highlight">
+            <div class="col-md-20">
+                <span class="education-date">PhD thesis · 2026</span>
+                <h3>From Filtering to Data-Driven Closures: Stabilization Strategies for Convection-dominated Flow Simulations</h3>
+            </div>
+            <h4>Anna Ivagnes</h4>
+            <p class="thesis-summary">
+                Stabilization strategies for convection-dominated flows, spanning adaptive filtering,
+                data-driven reduced-order models, and nonlinear operator compression.
+            </p>
+            <p>
+                <a href="https://iris.sissa.it/handle/20.500.11767/153271" target="_blank" rel="noopener noreferrer">Read the PhD thesis on SISSA IRIS</a>
+            </p>
+        </div>
         <div class="education-block">
             <div class="col-md-20">
             <span class="education-date">Preprint, 2026</span>
@@ -196,7 +218,6 @@
 					href="https://raw.githubusercontent.com/annaivagnes/annaivagnes.github.io/master/publications/ivagnes2026reinforcement.bib">bibTex</a>
             </p>
         </div>
-
         <div class="education-block">
             <div class="col-md-20">
             <span class="education-date">Preprint, 2026</span>
@@ -222,7 +243,6 @@
 					href="https://raw.githubusercontent.com/annaivagnes/annaivagnes.github.io/master/publications/tsai2026stabop.bib">bibTex</a>
             </p>
         </div>
-
         <div class="education-block">
             <div class="col-md-20">
             <span class="education-date">Computer Methods in Applied Mechanics and Engineering, 2026</span>
@@ -384,11 +404,11 @@
         </div>
         -->
         <!-- End .education-block -->
-
     </div>
 
-    <!-- End #education -->
+    <!-- End #publications -->
 
+    <!-- Research Projects temporarily hidden, not deleted.
     <div id="projects" class="background-alt">
         <h2 class="heading">Research Projects</h2>
         <div class="container">
@@ -398,7 +418,6 @@
                     <div class="project-image">
                         <img src="images/proj_cwi.png" style="max-width:300px"/>
                     </div>
-                    <!-- End .project-image -->
                     <div class="project-info">
                         <h3>Energy-stable filter for turbulent flows</h3>
                         <p>
@@ -412,13 +431,11 @@
                         by A. Ivagnes, T. V. Gastelen, S. D. Agdestein, B. Sanderse, G. Stabile, G. Rozza.
                         </p>
                     </div>
-                    <!-- End .project-info -->
                 </div>
                 <div class="project shadow-large">
                     <div class="project-image">
                         <img src="images/proj_RLEF.png" style="max-width:300px"/>
                     </div>
-                    <!-- End .project-image -->
                     <div class="project-info">
                         <h3>Parameters' learning in EFR</h3>
                         <p>
@@ -435,16 +452,17 @@
                         <p>
                             Follow-up based on reinforcement learning:
                         </p>
-                           <a href="https://arxiv.org/abs/2603.02086">"Reinforcement Learning-Based Filters for Convection-    Dominated Flows: Reference-Free and Reference-Guided Training",</a>
+                           <a href="https://arxiv.org/abs/2603.02086">"Reinforcement Learning-Based Filters for Convection-Dominated Flows: Reference-Free and Reference-Guided Training",</a>
+                        <p>
+                        by A. Ivagnes, M. Strazzullo, G. Rozza.
+                        </p> 
 
                     </div>
-                    <!-- End .project-info -->
                 </div>
                 <div class="project shadow-large">
                     <div class="project-image">
                         <img src="images/proj2.png" style="max-width:300px"/>
                     </div>
-                    <!-- End .project-image -->
                     <div class="project-info">
                         <h3>Closure strategies for POD-based ROMs</h3>
                         <p>
@@ -455,22 +473,22 @@
                         <a href="https://doi.org/10.1016/j.jcp.2022.111904">"Pressure data-driven variational multiscale reduced order models",</a><br>
                         <a href="https://doi.org/10.1016/j.amc.2023.127920">"Hybrid data-driven closure strategies for reduced order modeling"</a>
                         <p>
-                        by A.Ivagnes, G. Stabile, A. Mola, T. Iliescu, G. Rozza
+                        by A.Ivagnes, G. Stabile, A. Mola, T. Iliescu, G. Rozza.
                         </p>
                         <p>
                             Follow-up for parametrized test cases with machine learning:
                         </p>
                            <a href="https://arxiv.org/abs/2505.17305">"Data-driven Closure Strategies for Parametrized ROMs via DeepONets",</a><br>
-                    </div>
-                    <!-- End .project-info -->
+                        <p>
+                        by A. Ivagnes, G. Stabile, G. Rozza.
+                        </p> 
+                        </div>
                 </div>
-                <!-- End .project -->
 
                     <div class="project shadow-large">
                     <div class="project-image">
                         <img src="images/proj3.png" style="max-width:300px"/>
                     </div>
-                    <!-- End .project-image -->
                     <div class="project-info">
                         <h3>Accelerate shape optimization in marine propellers through ROMs</h3>
                         <p>
@@ -483,17 +501,14 @@
 
                         <a href="https://doi.org/10.1002/nme.7426">"A shape optimization pipeline for marine propellers by means of reduced order modeling techniques"</a><br>
                         <p>
-                        by A.Ivagnes, N. Demo, G. Rozza
+                        by A. Ivagnes, N. Demo, G. Rozza.
                         </p>
                     </div>
-                    <!-- End .project-info -->
                 </div>
-                <!-- End .project -->
                 <div class="project shadow-large">
                     <div class="project-image">
                         <img src="images/proj1.png" style="max-width:300px"/>
                     </div>
-                    <!-- End .project-image -->
                     <div class="project-info">
                         <h3>Enhance non-intrusive ROMs with aggregation methods</h3>
                         <p>
@@ -505,22 +520,22 @@
                         </p>
                         <a href="https://doi.org/10.1007/s00707-024-04007-9">"Enhancing non-intrusive Reduced Order Models with space-dependent aggregation methods"</a>
                         <p>
-                        by A. Ivagnes, N. Tonicello, P. Cinnella, G. Rozza
+                        by A. Ivagnes, N. Tonicello, P. Cinnella, G. Rozza.
                         </p>
                         <p>
                             Follow-up:
                         </p>
                            <a href="https://arxiv.org/abs/2603.15816">"Efficient and Accurate Surrogate Modeling of Turbulent Flows via Space-Dependent Aggregation and Reduced Order Models",</a>
-
+                        <p>
+                        by P. Zappi, A. Ivagnes, N. Tonicello, G. Rozza.
+                        </p> 
                     </div>
-                    <!-- End .project-info -->
                 </div>
-                <!-- End .project -->
 
             </div>
         </div>
     </div>
-    <!-- End #projects -->
+    -->
     <!--
     <div id="skills">
         <h2 class="heading">Skills</h2>
@@ -532,7 +547,53 @@
         </ul>
     </div>
 -->
-    <!-- End #skills -->
+
+<!-- Academic Service -->
+<div id="academic-service" class="background-alt">
+    <h2 class="heading">Academic Service &amp; Community Engagement</h2>
+    <div class="container">
+        <div class="row">
+<div class="education-block">
+                <h3>
+                    <a class="service-logo-link" href="https://www.simai.eu/simai-istituisce-la-commissione-simai-giovani-y-simai/" target="_blank" rel="noopener noreferrer" aria-label="Visita la pagina Y-SIMAI">
+                        <img class="service-logo" src="images/logo-ysimai.png" alt="Logo Y-SIMAI">
+                    </a>
+                    <span>President of Young-SIMAI (Jan 2026-Now)</span>
+                </h3>
+                <p>
+                    Promoting scientific exchange and collaboration among young researchers in applied mathematics.
+                </p>
+            </div>
+            <div class="education-block">
+                <h3>
+                    <a class="service-logo-link" href="https://mathlab.github.io/ymmor2025/" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito della conferenza YMMoR25">
+                        <img class="service-logo" src="images/logo-ymmor.png" alt="Logo YMMoR">
+                    </a>
+                    <span>Organization of YMMOR25 (Young Mathematicians in Model Order Reduction) Conference</span>
+                </h3>
+                <p>
+                    Involved in the organization of the YMMOR25 conference, held at SISSA, May 4-9, 2025.
+                </p>
+            </div>
+
+            <div class="education-block">
+                <h3>
+                    <a class="service-logo-link" href="https://siam-student-chapter-sissa.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito del SISSA SIAM Student Chapter">
+                        <img class="service-logo" src="images/siamchapterlogo_blue.png" alt="Logo SISSA SIAM Student Chapter">
+                    </a>
+                    <span>Officer of the SISSA SIAM Student Chapter (2023-2025)</span>
+                </h3>
+                <p>
+                    Leading activities to promote applied mathematics,
+                    scientific computing, and networking among students
+                    and early-career researchers.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Academic Service -->
 
     <div id="contact">
         <h2><a href="mailto:anna.ivagnes@sissa.it" style="color: white;">Get in touch</a></h2>
