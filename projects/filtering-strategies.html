@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtering Strategies – Anna Ivagnes</title>
+  <meta name="description" content="Adaptive and data-driven filtering strategies for convection-dominated flows.">
+
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="../libs/font-awesome/css/font-awesome.min.css">
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/styles.css" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'ams',
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="post-nav">
+  <a href="../index.html">← Back to home</a>
+</nav>
+
+<header class="post-hero">
+  <div class="post-hero__inner">
+    <h1>Filtering strategies for convection-dominated flows</h1>
+    <p class="post-kicker">What are spatial filters?</p>
+  </div>
+</header>
+
+<article class="medium-post">
+
+  <section id="motivation">
+      <h2>Motivation</h2>
+        The starting point is the incompressible Navier–Stokes system,
+      </p>
+      <div class="equation">
+        \begin{equation}
+          \frac{\partial \mathbf{u}}{\partial t}
+          + (\mathbf{u}\cdot\nabla)\mathbf{u}
+          - \nu\,\Delta\mathbf{u} + \nabla p = \mathbf{f},
+          \qquad \nabla\cdot\mathbf{u} = 0,
+          \label{eq:ns}
+        \end{equation}
+      </div>
+      <p>
+        discretized in time and space, e.g. by finite elements with a semi-implicit
+        scheme.
+      <p>
+      When convection dominates, simulating the incompressible Navier-Stokes equations is characterized by
+      <strong>turbulence</strong>,
+      a chaotic, three-dimensional, and multi-scale phenomenon.
+      In 3D, it manifests via the <em>energy cascade</em>: the energy is trasferred from the large to the smallest
+      scales, and then dissipated. In 2D, there is a <em>direct enstrophy cascade</em> and an <em>inverse energy
+          cascade</em>.
+      </p>
+      <div class="figure-row">
+    <figure>
+      <img src="../images/3d_turbulence.png" alt="Turbulence">
+      <figcaption>
+        3D turbulence.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="../images/2d_turbulence.png" alt="Turbulence">
+      <figcaption>
+     2D turbulence.
+      </figcaption>
+    </figure>
+    </div>
+
+      <p>
+    To capture all the scales of turbulence, we need a very refined grid, which can be very expensive and prohibitive.
+    Let's focus on the 2D flow past a cylinder case at Re=1000. We consider two grids, a more refined grid (where we
+    perform the DNS), and a coarser one.
+      </p>
+
+      <div class="figure-row">
+    <figure>
+      <img src="../images/mesh_fine_fenicsx.png" alt="Fine grid">
+      <figcaption>
+        Fine mesh.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="../images/mesh_coarse_fenicsx.png" alt="Coarse grid">
+      <figcaption>
+     Coarse mesh.
+      </figcaption>
+    </figure>
+    </div>
+
+      <p>
+      Performing (more affordable) simulations on coarser grids may produce spurious oscillations, as we cut off the
+      smallest scales. The numerical instabilities pollute the
+        solution and eventually lead to a blow up.
+      </p>
+
+      <div class="figure-row">
+    <figure>
+      <img src="../images/filtDNS.gif" alt="DNS">
+      <figcaption>
+    Filtered DNS simulation (fine grid).
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="../images/noEF.gif" alt="noEF-coarse grid">
+      <figcaption>
+     noEF simulation (coarse grid).
+      </figcaption>
+    </figure>
+    </div>
+
+      <p>
+      A <em>spatial filter</em> is a smoothing operator that alleviates the oscillations, and reduces the energy at the
+      large wavenumbers (small scales).
+      </p>
+    </section>
+
+    <section id="methodology">
+      <h2>The EFR method</h2>
+
+      <p>
+        The classical <em>evolve–filter–relax</em> (EFR) approach implements the idea of filtering
+        with a fixed, hand-tuned filter.
+ Within EFR, each time step is split into three stages: an
+        <em>evolve</em> step \({\mathbf{w}}^{n+1}\) from the current state (obtained via discretized Navier-Stokes),
+        a <em>filter</em> step
+      </p>
+      <div class="equation">
+        \begin{equation}
+          \bar{\mathbf{w}}^{n+1} = F_\delta\big({\mathbf{w}}^{n+1}\big),
+          \label{eq:filter}
+        \end{equation}
+      </div>
+      <p>
+        and a <em>relax</em> step
+      </p>
+      <div class="equation">
+        \begin{equation}
+          \mathbf{u}^{n+1} = (1-\chi)\,\bar{\mathbf{w}}^{n+1}
+                          + \chi\,{\mathbf{w}}^{n+1},
+          \label{eq:relax}
+        \end{equation}
+      </div>
+      <p>
+        where \(\delta\) is the filter width and \(\chi\in[0,1]\) the relaxation
+        parameter.
+    We will focus here on the differential filter.
+      </p>
+      <div class="equation">
+        \begin{equation}
+           \bar{\mathbf{w}}^{n+1} -2\delta^2 \Delta \bar{\mathbf{w}}^{n+1}= {\mathbf{w}}^{n+1},
+          \label{eq:filter-diff}
+        \end{equation}
+      </div>
+      <p>
+      There are standard values that are used in literature for \(
+      \delta\) and \(\chi\): the filter radius \(\delta\) is  typically related to the Kolmogorov length scale \(\eta=L
+      \,Re^{-3/4}\) or to
+      the mesh size, while the relax parameter \(\chi\) is typically related to the time step size \(\mathcal{O}(\Delta
+      t)\).  However, the classical values lead to poor results, either insufficient filtering in EFR or overdiffusive
+      velocity in EF.
+      </p>
+      <div class="figure-row">
+    <figure>
+      <img src="../images/EF_kolm.gif" alt="EF">
+      <figcaption>
+    Standard EF (\(\delta=\eta\)) simulation (coarse grid).
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="../images/noEF.gif" alt="noEF-coarse grid">
+      <figcaption>
+     Standard EFR (\(\delta=\eta, \chi=5\Delta t\)) simulation (coarse grid).
+      </figcaption>
+    </figure>
+    </div>
+    <p>
+    This motivates this line of research on filtering strategies.
+    </p>
+
+    </section>
+
+      <ul class="post-tldr">
+        Can we optimize \(\delta\) and \(\chi\) such that our EFR solution is as close as possible to a
+        reference solution?
+     </ul>
+        We can perform a data-driven optimization at each time step (or every \(k\) time step), obtaining time-dependent
+        optimal values \(\delta(t)\) and \(\chi(t)\). However, we always need reference data, so we cannot extrapolate
+        in time or to unseen settings.
+
+    <figure>
+      <img src="../images/optefr-pipeline.png" alt="Opt-EFR">
+      <figcaption>
+        Optimized-EFR pipeline.
+      </figcaption>
+    </figure>
+
+      <ul class="post-tldr">
+        Can we generalize Opt-EFR to an <strong>adaptive</strong> filtering method?
+     </ul>
+     Reinforcement learning can be leveraged to learn the optimal \(\delta(t)\) value as the simulation evolves. We
+     introduce a fully <strong>data-free</strong> reinforcement-learning based evolve-filter approach (DD-RL-EF), where
+     the reference data are not used at all, not even in training stage.
+
+    <figure>
+      <img src="../images/rlef-pipeline.png" alt="RL-EF">
+      <figcaption>
+        RL-EF pipeline.
+      </figcaption>
+    </figure>
+
+
+      <ul class="post-tldr">
+          What if we replace the differential filter with a <strong>data-driven filter</strong>?
+     </ul>
+     We introduced a data-driven and energy-conserving EFR approach. The filter becomes:
+      <div class="equation">
+        \begin{equation}
+        \bar{\mathbf{w}}^{n+1} = \mathbf{F}\mathbf{w}^{n+1},
+          \label{eq:filter-dd}
+        \end{equation}
+      </div>
+      where \(\mathbf{F}\) is computed once offline just solving a simple least-squares problem. Such filter is now
+      always dissipative.
+      Hence, to guarantee stability, in the relax step \(\chi\) is tuned online such that the EFR solution dissipates energy and enstrophy.
+
+
+
+    <figure>
+      <img src="../images/ddef-pipeline.png" alt="DD-EFR">
+      <figcaption>
+        DD-EF and DD-EFR pipelines.
+      </figcaption>
+    </figure>
+
+
+
+    <section id="methodology">
+      <h2>Related publications</h2>
+      <ul class="post-tldr">
+          A. Ivagnes, T. van Gastelen, S. D. Agdestein, B. Sanderse, G. Stabile, G. Rozza,
+          <em>A new data-driven energy-stable evolve-filter-relax model for turbulent flow simulation</em>,
+          Computer Methods in Applied Mechanics and Engineering, 2026.
+          <a href="https://doi.org/10.1016/j.cma.2025.118654">doi</a> ·
+          <a href="https://arxiv.org/abs/2507.17423">arXiv</a>
+          </ul>
+      <ul class="post-tldr">
+          A. Ivagnes, M. Strazzullo, M. Girfoglio, T. Iliescu, G. Rozza,
+          <em>Data-driven optimization for the evolve-filter-relax regularization of convection-dominated flows</em>,
+          International Journal for Numerical Methods in Engineering, 2026.
+          <a href="https://doi.org/10.1002/nme.70042">doi</a> ·
+          <a href="https://arxiv.org/abs/2501.03933">arXiv</a>
+        </ul>
+      <ul class="post-tldr">
+          A. Ivagnes, M. Strazzullo, G. Rozza,
+          <em>Reinforcement learning-based filters for convection-dominated flows: reference-free and reference-guided training</em>,
+          preprint, 2026.
+          <a href="https://arxiv.org/abs/2603.02086">arXiv</a>
+        </ul>
+    </section>
+
+  </article>
+
+</body>
+</html>

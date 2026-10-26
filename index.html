@@ -30,22 +30,20 @@
             <li>
                 <a href="#education">Education</a>
             </li>
-            <li>
-                <a href="#publications">Publications</a>
-            </li>
-            <!-- Research Projects is temporarily hidden; the section remains below in an HTML comment.
-            <li>
+           <li>
                 <a href="#projects">Research projects</a>
             </li>
-            -->
-            <li>
+           <li>
             <a href="#academic-service">Academic Service</a>
+            </li>
+            <li>
+                <a href="#publications">Publications</a>
             </li>
             <li>
                 <a href="#contact">Contact</a>
             </li>
             <li>
-				<a href="https://raw.githubusercontent.com/annaivagnes/annaivagnes.github.io/master/CV_updated_25feb26.pdf">
+				<a href="https://raw.githubusercontent.com/annaivagnes/annaivagnes.github.io/master/CV_updated_21oct26.pdf">
 					Download CV</a>
             </li>
 
@@ -177,8 +175,217 @@
 
         </div>
     </div>
-    <!-- End #experience -->
-    <div id="publications" class="background-alt"> 
+
+    <!-- Research Projects temporarily hidden, not deleted.
+    <div id="projects" class="background-alt">
+        <h2 class="heading">Research Projects</h2>
+        <div class="container">
+            <div class="row">
+
+                <div class="project shadow-large">
+                    <div class="project-image">
+                        <img src="images/proj_cwi.png" style="max-width:300px"/>
+                    </div>
+                    <div class="project-info">
+                        <h3>Energy-stable filter for turbulent flows</h3>
+                        <p>
+                            The project is focused on creating a novel EFR approach where the filter is found by least-squares optimization using high-fidelity data.
+                        </p>
+                        <p>
+                            This project is in collaboration with the group of Prof. B. Sanderse from CWI, in Amsterdam.
+                        </p>
+                        <a href="https://doi.org/10.1016/j.cma.2025.118654">"A new data-driven energy-stable evolve-filter-relax model for turbulent flow simulation"</a>
+                        <p>
+                        by A. Ivagnes, T. V. Gastelen, S. D. Agdestein, B. Sanderse, G. Stabile, G. Rozza.
+                        </p>
+                    </div>
+                </div>
+                <div class="project shadow-large">
+                    <div class="project-image">
+                        <img src="images/proj_RLEF.png" style="max-width:300px"/>
+                    </div>
+                    <div class="project-info">
+                        <h3>Parameters' learning in EFR</h3>
+                        <p>
+                            The project is focused on adaptive tuning of the EFR parameters, based either on
+							pre-computed data or on physics-based quantities.
+                        </p>
+                        <p>
+                            This project is in collaboration with Dr. Maria Strazzullo (PoliTo), Prof. Michele Girfoglio (University of Palermo), and Traian Iliescu (VT).
+                        </p>
+                        <a href="https://doi.org/10.1002/nme.70042">"Data‐Driven Optimization for the Evolve‐Filter‐Relax Regularization of Convection‐Dominated Flows"</a>
+                        <p>
+                        by A. Ivagnes, M. Strazzullo, M. Girfoglio, T. Iliescu, G. Rozza.
+                        </p>
+                        <p>
+                            Follow-up based on reinforcement learning:
+                        </p>
+                           <a href="https://arxiv.org/abs/2603.02086">"Reinforcement Learning-Based Filters for Convection-Dominated Flows: Reference-Free and Reference-Guided Training",</a>
+                        <p>
+                        by A. Ivagnes, M. Strazzullo, G. Rozza.
+                        </p>
+
+                    </div>
+                </div>
+                <div class="project shadow-large">
+                    <div class="project-image">
+                        <img src="images/proj2.png" style="max-width:300px"/>
+                    </div>
+                    <div class="project-info">
+                        <h3>Closure strategies for POD-based ROMs</h3>
+                        <p>
+                            This project focuses on data-driven
+                            "correction" terms for POD-Galerkin ROMs which re-introduce the contribution of the neglected modes.
+                        </p>
+
+                        <a href="https://doi.org/10.1016/j.jcp.2022.111904">"Pressure data-driven variational multiscale reduced order models",</a><br>
+                        <a href="https://doi.org/10.1016/j.amc.2023.127920">"Hybrid data-driven closure strategies for reduced order modeling"</a>
+                        <p>
+                        by A.Ivagnes, G. Stabile, A. Mola, T. Iliescu, G. Rozza.
+                        </p>
+                        <p>
+                            Follow-up for parametrized test cases with machine learning:
+                        </p>
+                           <a href="https://arxiv.org/abs/2505.17305">"Data-driven Closure Strategies for Parametrized ROMs via DeepONets",</a><br>
+                        <p>
+                        by A. Ivagnes, G. Stabile, G. Rozza.
+                        </p>
+                        </div>
+                </div>
+
+                    <div class="project shadow-large">
+                    <div class="project-image">
+                        <img src="images/proj3.png" style="max-width:300px"/>
+                    </div>
+                    <div class="project-info">
+                        <h3>Accelerate shape optimization in marine propellers through ROMs</h3>
+                        <p>
+                            This project focused on the development of a shape optimization
+                            pipeline for marine propellers using reduced order models.
+                        </p>
+                        <p>
+                            This project was in cooperation with FINCANTIERI S.P.A.
+                        </p>
+
+                        <a href="https://doi.org/10.1002/nme.7426">"A shape optimization pipeline for marine propellers by means of reduced order modeling techniques"</a><br>
+                        <p>
+                        by A. Ivagnes, N. Demo, G. Rozza.
+                        </p>
+                    </div>
+                </div>
+                <div class="project shadow-large">
+                    <div class="project-image">
+                        <img src="images/proj1.png" style="max-width:300px"/>
+                    </div>
+                    <div class="project-info">
+                        <h3>Enhance non-intrusive ROMs with aggregation methods</h3>
+                        <p>
+                            The project is focused on creating a model mixture based on the combination of non-intrusive ROMs, which differs
+                            for the reduction and approximation technique considered.
+                        </p>
+                        <p>
+                            This project is in collaboration with Prof. Paola Cinnella, from Sorbonne university.
+                        </p>
+                        <a href="https://doi.org/10.1007/s00707-024-04007-9">"Enhancing non-intrusive Reduced Order Models with space-dependent aggregation methods"</a>
+                        <p>
+                        by A. Ivagnes, N. Tonicello, P. Cinnella, G. Rozza.
+                        </p>
+                        <p>
+                            Follow-up:
+                        </p>
+                           <a href="https://arxiv.org/abs/2603.15816">"Efficient and Accurate Surrogate Modeling of Turbulent Flows via Space-Dependent Aggregation and Reduced Order Models",</a>
+                        <p>
+                        by P. Zappi, A. Ivagnes, N. Tonicello, G. Rozza.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    -->
+    <!--
+    <div id="skills">
+        <h2 class="heading">Skills</h2>
+        <ul>
+            <li>Python</li>
+            <li>C++</li>
+            <li>OpenFOAM</li>
+            <li>FEniCS</li>
+        </ul>
+    </div>
+-->
+
+<div id="projects">
+  <h2 class="heading">Research Projects</h2>
+  <div class="projects-grid">
+
+    <a class="project-card project-card--filtering" href="projects/filtering-strategies.html">
+      <div class="project-card__overlay"></div>
+      <h3 class="project-card__title">Filtering Strategies</h3>
+    </a>
+
+    <a class="project-card project-card--rom" href="projects/reduced-order-models.html">
+      <div class="project-card__overlay"></div>
+      <h3 class="project-card__title">Reduced Order Models &amp; Stabilization</h3>
+    </a>
+
+    <a class="project-card project-card--nonlinear-rom" href="projects/nonlinear-roms.html">
+      <div class="project-card__overlay"></div>
+      <h3 class="project-card__title">Nonlinear Reduced Order Models</h3>
+    </a>
+
+  </div>
+</div>
+<!-- End #projects -->
+<!-- Academic Service -->
+<div id="academic-service" class="background-alt">
+    <h2 class="heading">Academic Service &amp; Community Engagement</h2>
+    <div class="container">
+        <div class="row">
+<div class="education-block">
+                <h3>
+                    <a class="service-logo-link" href="https://www.simai.eu/simai-istituisce-la-commissione-simai-giovani-y-simai/" target="_blank" rel="noopener noreferrer" aria-label="Visita la pagina Y-SIMAI">
+                        <img class="service-logo" src="images/logo-ysimai.png" alt="Logo Y-SIMAI">
+                    </a>
+                    <span>President of Young-SIMAI (Jan 2026-Now)</span>
+                </h3>
+                <p>
+                    Promoting scientific exchange and collaboration among young researchers in applied mathematics.
+                </p>
+            </div>
+            <div class="education-block">
+                <h3>
+                    <a class="service-logo-link" href="https://mathlab.github.io/ymmor2025/" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito della conferenza YMMoR25">
+                        <img class="service-logo" src="images/logo-ymmor.png" alt="Logo YMMoR">
+                    </a>
+                    <span>Organization of YMMOR25 (Young Mathematicians in Model Order Reduction) Conference</span>
+                </h3>
+                <p>
+                    Involved in the organization of the YMMOR25 conference, held at SISSA, May 4-9, 2025.
+                </p>
+            </div>
+
+            <div class="education-block">
+                <h3>
+                    <a class="service-logo-link" href="https://siam-student-chapter-sissa.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito del SISSA SIAM Student Chapter">
+                        <img class="service-logo" src="images/siamchapterlogo_blue.png" alt="Logo SISSA SIAM Student Chapter">
+                    </a>
+                    <span>Officer of the SISSA SIAM Student Chapter (2023-2025)</span>
+                </h3>
+                <p>
+                    Leading activities to promote applied mathematics,
+                    scientific computing, and networking among students
+                    and early-career researchers.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Academic Service -->
+
+    <div id="publications" class="background-alt">
         <h2 class="heading">Publications</h2>
         <div class="education-block thesis-highlight">
             <div class="col-md-20">
@@ -384,216 +591,10 @@
                 <a href="https://raw.githubusercontent.com/annaivagnes/annaivagnes.github.io/master/publications/ivagnes2023towards.bib">bibTex</a>
             </p>
     </div>
-        <!-- End .education-block -->
-    <!--
-        <div class="education-block">
-            <h3>University of Ottawa</h3>
-            <span class="education-date">Sept 2016 - Sept 2017</span>
-            <h4>Bachelor of Science in Computer Science</h4>
-            <ul>
-                <li>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                </li>
-                <li>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                </li>
-                <li>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                </li>
-            </ul>
-        </div>
-        -->
-        <!-- End .education-block -->
-    </div>
-
+</div>
     <!-- End #publications -->
 
-    <!-- Research Projects temporarily hidden, not deleted.
-    <div id="projects" class="background-alt">
-        <h2 class="heading">Research Projects</h2>
-        <div class="container">
-            <div class="row">
 
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/proj_cwi.png" style="max-width:300px"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Energy-stable filter for turbulent flows</h3>
-                        <p>
-                            The project is focused on creating a novel EFR approach where the filter is found by least-squares optimization using high-fidelity data.
-                        </p>
-                        <p>
-                            This project is in collaboration with the group of Prof. B. Sanderse from CWI, in Amsterdam.
-                        </p>
-                        <a href="https://doi.org/10.1016/j.cma.2025.118654">"A new data-driven energy-stable evolve-filter-relax model for turbulent flow simulation"</a>
-                        <p>
-                        by A. Ivagnes, T. V. Gastelen, S. D. Agdestein, B. Sanderse, G. Stabile, G. Rozza.
-                        </p>
-                    </div>
-                </div>
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/proj_RLEF.png" style="max-width:300px"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Parameters' learning in EFR</h3>
-                        <p>
-                            The project is focused on adaptive tuning of the EFR parameters, based either on
-							pre-computed data or on physics-based quantities.
-                        </p>
-                        <p>
-                            This project is in collaboration with Dr. Maria Strazzullo (PoliTo), Prof. Michele Girfoglio (University of Palermo), and Traian Iliescu (VT).
-                        </p>
-                        <a href="https://doi.org/10.1002/nme.70042">"Data‐Driven Optimization for the Evolve‐Filter‐Relax Regularization of Convection‐Dominated Flows"</a>
-                        <p>
-                        by A. Ivagnes, M. Strazzullo, M. Girfoglio, T. Iliescu, G. Rozza.
-                        </p>
-                        <p>
-                            Follow-up based on reinforcement learning:
-                        </p>
-                           <a href="https://arxiv.org/abs/2603.02086">"Reinforcement Learning-Based Filters for Convection-Dominated Flows: Reference-Free and Reference-Guided Training",</a>
-                        <p>
-                        by A. Ivagnes, M. Strazzullo, G. Rozza.
-                        </p> 
-
-                    </div>
-                </div>
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/proj2.png" style="max-width:300px"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Closure strategies for POD-based ROMs</h3>
-                        <p>
-                            This project focuses on data-driven
-                            "correction" terms for POD-Galerkin ROMs which re-introduce the contribution of the neglected modes.
-                        </p>
-
-                        <a href="https://doi.org/10.1016/j.jcp.2022.111904">"Pressure data-driven variational multiscale reduced order models",</a><br>
-                        <a href="https://doi.org/10.1016/j.amc.2023.127920">"Hybrid data-driven closure strategies for reduced order modeling"</a>
-                        <p>
-                        by A.Ivagnes, G. Stabile, A. Mola, T. Iliescu, G. Rozza.
-                        </p>
-                        <p>
-                            Follow-up for parametrized test cases with machine learning:
-                        </p>
-                           <a href="https://arxiv.org/abs/2505.17305">"Data-driven Closure Strategies for Parametrized ROMs via DeepONets",</a><br>
-                        <p>
-                        by A. Ivagnes, G. Stabile, G. Rozza.
-                        </p> 
-                        </div>
-                </div>
-
-                    <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/proj3.png" style="max-width:300px"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Accelerate shape optimization in marine propellers through ROMs</h3>
-                        <p>
-                            This project focused on the development of a shape optimization
-                            pipeline for marine propellers using reduced order models.
-                        </p>
-                        <p>
-                            This project was in cooperation with FINCANTIERI S.P.A.
-                        </p>
-
-                        <a href="https://doi.org/10.1002/nme.7426">"A shape optimization pipeline for marine propellers by means of reduced order modeling techniques"</a><br>
-                        <p>
-                        by A. Ivagnes, N. Demo, G. Rozza.
-                        </p>
-                    </div>
-                </div>
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/proj1.png" style="max-width:300px"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Enhance non-intrusive ROMs with aggregation methods</h3>
-                        <p>
-                            The project is focused on creating a model mixture based on the combination of non-intrusive ROMs, which differs
-                            for the reduction and approximation technique considered.
-                        </p>
-                        <p>
-                            This project is in collaboration with Prof. Paola Cinnella, from Sorbonne university.
-                        </p>
-                        <a href="https://doi.org/10.1007/s00707-024-04007-9">"Enhancing non-intrusive Reduced Order Models with space-dependent aggregation methods"</a>
-                        <p>
-                        by A. Ivagnes, N. Tonicello, P. Cinnella, G. Rozza.
-                        </p>
-                        <p>
-                            Follow-up:
-                        </p>
-                           <a href="https://arxiv.org/abs/2603.15816">"Efficient and Accurate Surrogate Modeling of Turbulent Flows via Space-Dependent Aggregation and Reduced Order Models",</a>
-                        <p>
-                        by P. Zappi, A. Ivagnes, N. Tonicello, G. Rozza.
-                        </p> 
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-    -->
-    <!--
-    <div id="skills">
-        <h2 class="heading">Skills</h2>
-        <ul>
-            <li>Python</li>
-            <li>C++</li>
-            <li>OpenFOAM</li>
-            <li>FEniCS</li>
-        </ul>
-    </div>
--->
-
-<!-- Academic Service -->
-<div id="academic-service" class="background-alt">
-    <h2 class="heading">Academic Service &amp; Community Engagement</h2>
-    <div class="container">
-        <div class="row">
-<div class="education-block">
-                <h3>
-                    <a class="service-logo-link" href="https://www.simai.eu/simai-istituisce-la-commissione-simai-giovani-y-simai/" target="_blank" rel="noopener noreferrer" aria-label="Visita la pagina Y-SIMAI">
-                        <img class="service-logo" src="images/logo-ysimai.png" alt="Logo Y-SIMAI">
-                    </a>
-                    <span>President of Young-SIMAI (Jan 2026-Now)</span>
-                </h3>
-                <p>
-                    Promoting scientific exchange and collaboration among young researchers in applied mathematics.
-                </p>
-            </div>
-            <div class="education-block">
-                <h3>
-                    <a class="service-logo-link" href="https://mathlab.github.io/ymmor2025/" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito della conferenza YMMoR25">
-                        <img class="service-logo" src="images/logo-ymmor.png" alt="Logo YMMoR">
-                    </a>
-                    <span>Organization of YMMOR25 (Young Mathematicians in Model Order Reduction) Conference</span>
-                </h3>
-                <p>
-                    Involved in the organization of the YMMOR25 conference, held at SISSA, May 4-9, 2025.
-                </p>
-            </div>
-
-            <div class="education-block">
-                <h3>
-                    <a class="service-logo-link" href="https://siam-student-chapter-sissa.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito del SISSA SIAM Student Chapter">
-                        <img class="service-logo" src="images/siamchapterlogo_blue.png" alt="Logo SISSA SIAM Student Chapter">
-                    </a>
-                    <span>Officer of the SISSA SIAM Student Chapter (2023-2025)</span>
-                </h3>
-                <p>
-                    Leading activities to promote applied mathematics,
-                    scientific computing, and networking among students
-                    and early-career researchers.
-                </p>
-            </div>
-
-        </div>
-    </div>
-</div>
-<!-- End Academic Service -->
 
     <div id="contact">
         <h2><a href="mailto:anna.ivagnes@sissa.it" style="color: white;">Get in touch</a></h2>
