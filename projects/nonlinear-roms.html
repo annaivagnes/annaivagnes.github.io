@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nonlinear ROMs – Anna Ivagnes</title>
-  <meta name="description" content="Equation-based Nonlinear ROMs.">
+  <title>Nonlinear Reduced Order Models – Anna Ivagnes</title>
+  <meta name="description" content="Nonlinear physics-based reduced order models with convolutional-based operator compression.">
 
   <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
   <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
@@ -33,20 +33,122 @@
 
 <header class="post-hero">
   <div class="post-hero__inner">
-    <h1>Nonlinearity in ROMs</h1>
-    <p class="post-kicker">Can we build a intrusive nonlinear ROM?</p>
+    <h1>Nonlinear physics-based Reduced Order Models</h1>
+    <p class="post-kicker">Can we compress the operators, not only the solution?</p>
   </div>
 </header>
 
 <article class="medium-post">
 
   <section id="motivation">
-      <h2>Motivation</h2>
-      <p>
-Section in progress
-      </p>
-      </section>
-  </article>
+    <h2>Why nonlinear ROMs?</h2>
+    <p>
+      Projection-based Reduced Order Models approximate the solution of parametrized PDEs in a low-dimensional space.
+      In the classical POD-Galerkin setting, the solution is represented as a linear combination of a few modes, and
+      the governing equations are projected onto this reduced basis. This approach is efficient when the solution
+      manifold can be well approximated by a linear subspace.
+    </p>
+    <p>
+      However, many problems of interest, such as convection-dominated, transport-dominated, or strongly parametrized
+      flows, have a slowly decaying Kolmogorov \(N\)-width. In these cases, linear ROMs may require too many modes to
+      reach the desired accuracy, losing their computational advantage. This motivates the development of
+      <strong>nonlinear ROMs</strong>.
+    </p>
+  </section>
+
+  <section id="alternatives">
+    <h2>Common nonlinear ROM strategies</h2>
+    <p>
+      Most nonlinear ROM strategies introduce nonlinearity in the representation of the <em>solution field</em>.
+      The main idea is to replace the linear POD subspace with a nonlinear manifold, so that complex solution features
+      can be represented with fewer latent variables.
+    </p>
+    <p>
+      A common approach is based on <strong>autoencoder architectures</strong>: an encoder maps the high-fidelity
+      solution to a nonlinear latent space, while a decoder reconstructs the solution back in the physical space.
+      The reduced dynamics can then be learned directly in the latent coordinates, for example through neural ODEs,
+      recurrent networks, or regression models.
+    </p>
+    <p>
+      Other strategies include <strong>quadratic manifold approximations</strong>, where the linear POD representation
+      is enriched with quadratic terms; <strong>kernel-based methods</strong>, which implicitly define nonlinear feature
+      spaces; and <strong>hybrid physics-ML models</strong>, where machine learning corrects or supplements a
+      physics-based reduced model. These approaches can be very effective in capturing transport-dominated or strongly
+      nonlinear dynamics.
+    </p>
+    <p>
+      However, most of these methods focus on compressing the <em>state</em> rather than the <em>operators</em> of the
+      governing equations. As a consequence, the reduced model may lose an explicit connection with the original PDE
+      structure, especially when the dynamics are fully learned in latent space.
+    </p>
+
+    <figure>
+      <img src="../images/nonlinear_roms_scheme.png" alt="Common nonlinear ROM strategies">
+      <figcaption>
+        Common nonlinear ROM strategies: nonlinearity is typically introduced in the solution representation.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="my-research">
+    <h2>Nonlinear compression of operators</h2>
+
+    <ul class="post-tldr">
+      What if we compress the <strong>operators</strong> themselves, instead of only the solution?
+    </ul>
+
+    <p>
+      While many nonlinear ROMs focus on nonlinear latent representations of the solution, much less attention has been
+      given to the nonlinear compression of the <strong>operators</strong> themselves. In my work, I propose a
+      physics-based nonlinear ROM where the full-order operators are compressed through a convolutional encoder, while
+      preserving an explicit reduced system of equations.
+    </p>
+
+    <p>
+      The idea is to treat the operators, i.e. the matrices arising from the discretization of the PDE, as structured
+      objects. A convolutional encoder can exploit their locality and spatial structure, producing compact nonlinear
+      representations. The compressed operators are then used in the reduced model, keeping the equation-based nature of
+      the ROM.
+    </p>
+
+    <figure>
+      <img src="../images/conv_encoder_compression.png" alt="Convolutional encoder operator compression scheme">
+      <figcaption>
+        Convolutional encoder compression of PDE operators: the matrices/operators are compressed through a nonlinear
+        encoder while preserving an explicit reduced model structure.
+      </figcaption>
+    </figure>
+
+    <p>
+      A practical challenge is that full-order operators arising from fine and unstructured discretizations are large
+      and sparse. To address this, we use <strong>continuous convolutions</strong> that operate directly on the
+      non-zero entries of the operators, avoiding dense representations. The training strategy combines reconstruction
+      accuracy of the compressed operators with the error of the resulting reduced-order solution, so that the learned
+      compression is useful for the ROM dynamics, not only for operator approximation.
+    </p>
+    <p>
+      Finally, for parametrized problems, <strong>radial basis function (RBF) interpolation</strong> enables the
+      prediction of compressed operators at unseen parameter configurations. This provides an efficient online stage,
+      since the corresponding full-order system does not need to be assembled for new parameter values.
+    </p>
+    <p>
+      This perspective provides an alternative to standard nonlinear ROMs: instead of learning only a nonlinear manifold
+      for the solution, we introduce nonlinearity in the operator representation. This allows us to retain a
+      physics-based reduced formulation while addressing the limitations of linear operator compression.
+    </p>
+  </section>
+
+  <section id="publications">
+    <h2>Reference</h2>
+    <ul class="post-tldr">
+      A. Ivagnes, G. Stabile, G. Rozza,
+      <em>A Nonlinear Physics-based Reduced Order Model with Convolutional-based Operator Compression</em>,
+      preprint, 2026.
+      <a href="https://arxiv.org/abs/2609.24300">arXiv</a>
+    </ul>
+  </section>
+
+</article>
 
 </body>
 </html>

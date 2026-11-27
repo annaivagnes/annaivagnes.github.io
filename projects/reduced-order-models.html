@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stabilized Reduced Order Models – Anna Ivagnes</title>
-  <meta name="description" content="Filtering and closure approaches for ROMs.">
+  <title>Reduced Order Models &amp; Stabilization – Anna Ivagnes</title>
+  <meta name="description" content="Stabilization and closure strategies for intrusive reduced order models of convection-dominated flows.">
 
   <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
   <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
@@ -33,20 +33,237 @@
 
 <header class="post-hero">
   <div class="post-hero__inner">
-    <h1>Stabilization strategies in Reduced Order Models</h1>
-    <p class="post-kicker">Why stabilization in ROMs?</p>
+    <h1>Stabilization and closure strategies in Reduced Order Models</h1>
+    <p class="post-kicker">Why do intrusive ROMs need stabilization?</p>
   </div>
 </header>
 
 <article class="medium-post">
 
   <section id="motivation">
-      <h2>Motivation</h2>
-      <p>
-Section in progress
-      </p>
-      </section>
-  </article>
+    <h2>Reduced Order Models: general scheme</h2>
+    <p>
+      Reduced Order Models (ROMs) are efficient surrogates for high-fidelity simulations of parametrized partial
+      differential equations. The goal is to replace an expensive Full Order Model (FOM) with a low-dimensional model
+      that can be evaluated rapidly in many-query or real-time scenarios, while preserving the main features of the
+      solution.
+    </p>
+    <p>
+      The general ROM workflow starts from high-fidelity snapshots, builds a reduced representation, and then solves
+      a reduced system. Depending on how the reduced equations are obtained, ROMs can be broadly classified as
+      <strong>intrusive</strong> or <strong>non-intrusive</strong>.
+    </p>
+
+    <figure>
+      <img src="../images/roms_scheme.png" alt="General scheme of Reduced Order Models">
+      <figcaption>
+        General scheme of Reduced Order Models.
+      </figcaption>
+    </figure>
+
+    <p>
+      <strong>Intrusive ROMs</strong> project the governing equations onto a reduced basis. For example, in a
+      POD-Galerkin ROM, the velocity and pressure fields are approximated as linear combinations of POD modes:
+    </p>
+    <div class="equation">
+      \[
+        \mathbf{u}(\mathbf{x},t) \approx \mathbf{u}_r(\mathbf{x},t)=\sum_{i=1}^{r_u} a_i(t)\,\boldsymbol{\phi}_i(\mathbf{x}), \qquad
+        p(\mathbf{x},t) \approx p_r(\mathbf{x},t)=\sum_{i=1}^{r_p} b_i(t)\,\psi_i(\mathbf{x}),
+      \]
+    </div>
+    <p>
+      where \(\{\boldsymbol{\phi}_i\}_{i=1}^{r_u}\) and \(\{\psi_i\}_{i=1}^{r_p}\) are the velocity and pressure POD
+      bases, while \(\mathbf{a}(t)\) and \(\mathbf{b}(t)\) are the reduced coefficients. Projecting the Navier–Stokes
+      equations onto this reduced space yields a low-dimensional dynamical system whose operators are directly inherited
+      from the physics of the full-order problem.
+    </p>
+    <p>
+      <strong>Non-intrusive ROMs</strong>, instead, do not require access to the discretized operators. They learn the
+      input–output map, or the dynamics of the reduced coefficients, directly from data using regression, interpolation,
+      or machine learning models. They are easier to apply in black-box settings, but they do not explicitly enforce
+      the structure of the governing equations.
+    </p>
+  </section>
+
+  <section id="instability">
+    <h2>Why intrusive ROMs can be unstable</h2>
+    <p>
+      Intrusive ROMs are physically interpretable, but they may become inaccurate or unstable, especially in
+      time-dependent and convection-dominated problems. A first issue is the loss of the
+      <strong>inf-sup stability</strong> at the reduced level: even if the FOM discretization is stable, the reduced
+      velocity and pressure spaces may not satisfy the inf-sup condition.
+    </p>
+    <p>
+      Another issue is the truncation of POD modes. Neglecting small-scale modes removes dissipation and can cause
+      spurious oscillations, wrong pressure recovery, or energy accumulation in the reduced system. For this reason,
+      intrusive ROMs often require <strong>stabilization</strong> or <strong>closure</strong>.
+    </p>
+
+    <p>
+      An example is the <strong>Pressure Poisson Equation ROM</strong> (PPE-ROM). Instead of solving the reduced
+      saddle-point system, the pressure is recovered through a Poisson equation derived from the momentum equation.
+      A general form of the PPE-ROM can be written as
+    </p>
+    <div class="equation">
+      \[
+      \begin{cases}
+        \displaystyle \frac{d\mathbf{a}}{dt} + \mathbf{a}^T \mathbf{C}\mathbf{a} - \nu \mathbf{B}\mathbf{a} + \mathbf{K}\mathbf{b} = \mathbf{0}, \\
+        \displaystyle \mathbf{D}\mathbf{b} + \mathbf{a}^T \mathbf{G}\mathbf{a} - \nu \mathbf{N}\mathbf{a} - \mathbf{L} = \mathbf{0},
+      \end{cases}
+      \]
+    </div>
+    <p>
+      where \(\mathbf{a}\) and \(\mathbf{b}\) are the reduced velocity and pressure coefficients, \(\mathbf{C}\) and
+      \(\mathbf{G}\) are reduced nonlinear tensors, \(\mathbf{B}\) is the reduced diffusion operator, \(\mathbf{K}\)
+      is the reduced pressure-gradient operator, and \(\mathbf{D}\), \(\mathbf{N}\), \(\mathbf{L}\) are the operators
+      appearing in the reduced pressure Poisson equation. The exact structure depends on the chosen formulation and
+      boundary treatment.
+    </p>
+
+    <div class="figure-row">
+      <figure>
+        <img src="../images/fom_vel.png" alt="FOM velocity field">
+        <figcaption>FOM velocity field.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/ppe-rom_vel.png" alt="PPE-ROM velocity field">
+        <figcaption>PPE-ROM velocity field.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="../images/colorbar_vel_cyl.png" alt="Velocity colorbar" style="max-width:220px; margin:0 auto; box-shadow:none;">
+      <figcaption>Velocity colorbar.</figcaption>
+    </figure>
+
+    <p>
+      Even with PPE stabilization, the reduced solution can still be inaccurate with respect to the FOM reference:
+      the main flow structures may be poorly captured and the reduced dynamics can remain unstable or over/under-diffusive.
+      This shows that pressure stabilization alone is not always enough.
+    </p>
+
+    <p>
+      A similar issue appears in regularized ROMs such as the <strong>Leray-ROM</strong>. In the Leray model, the
+      convective term is regularized by replacing one velocity with a filtered velocity:
+    </p>
+    <div class="equation">
+      \[
+        \frac{\partial \mathbf{u}}{\partial t} + (\bar{\mathbf{u}}\cdot\nabla)\mathbf{u} - \nu \Delta \mathbf{u} + \nabla p = \mathbf{f}, \qquad \nabla \cdot \mathbf{u}=0,
+      \]
+    </div>
+    <p>
+      where \(\bar{\mathbf{u}}\) is obtained through a spatial differential filter. At the reduced level, this
+      regularization leads to the Leray-ROM:
+    </p>
+    <div class="equation">
+      \[
+        \frac{d\mathbf{a}}{dt} + \bar{\mathbf{a}}^T \mathbf{C}\mathbf{a} - \nu \mathbf{B}\mathbf{a} + \mathbf{K}\mathbf{b} = \mathbf{0},
+      \]
+    </div>
+    <p>
+      where \(\bar{\mathbf{a}}\) are the reduced coefficients of the filtered velocity. As in the filtering strategies
+      for full-order models, the filter radius \(\delta\) strongly affects the result: too little filtering may not
+      stabilize the ROM, while too much filtering may introduce excessive diffusion. Therefore, \(\delta\) needs to be
+      carefully tuned.
+    </p>
+
+    <figure>
+      <img src="../images/df_one_step_stabop.png" alt="Effect of filter radius tuning in Leray-ROM">
+      <figcaption>
+        Example of the effect of filter-radius tuning in a Leray/regularized ROM.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="my-research">
+    <h2>Regularization strategies for POD-based ROMs</h2>
+    <p>
+      My research focuses on data-driven closure and stabilization strategies that improve intrusive ROMs while keeping
+      their physical structure. The main idea is to add learned correction terms, or to learn stabilization operators,
+      so that the reduced system can better represent the effect of neglected scales.
+    </p>
+
+    <ul class="post-tldr">
+      How can we further stabilize the intrusive ROM in a turbulent setup?
+    </ul>
+    <p>
+      In the <strong>DD-EV-ROM</strong>, we introduce a data-driven eddy-viscosity/closure contribution into the
+      reduced momentum equation. The reduced system is corrected by an additional term learned from data, with the aim
+      of recovering the dissipation and the modal interactions lost by POD truncation. A general form can be written as
+    </p>
+    <div class="equation">
+      \[
+        \frac{d\mathbf{a}}{dt} + \mathbf{a}^T \mathbf{C}\mathbf{a} - \nu \mathbf{B}\mathbf{a} + \mathbf{K}\mathbf{b}
+        + \boldsymbol{\tau}(\mathbf{a}; \boldsymbol{\mu}) = \mathbf{0},
+      \]
+    </div>
+    <p>
+      where \(\boldsymbol{\tau}(\mathbf{a}; \boldsymbol{\mu})\) is the data-driven closure term, depending on the
+      reduced coefficients and possibly on the physical/geometrical parameters \(\boldsymbol{\mu}\).
+    </p>
+
+    <figure>
+      <img src="../images/dd_ev_rom_pipeline.png" alt="DD-EV-ROM scheme">
+      <figcaption>
+        DD-EV-ROM scheme: a data-driven closure term corrects the reduced momentum equation.
+      </figcaption>
+    </figure>
+
+    <ul class="post-tldr">
+      Can we extend the <strong>closure</strong> approach to non-intrusive ROMs? 
+    </ul>
+    <p>
+      In the <strong>Quad-ROM</strong>, the closure model is constructed with a quadratic structure. This choice is
+      motivated by the quadratic nonlinearity of the Navier–Stokes equations and provides an interpretable and
+      efficient way to model the effect of unresolved modes. The correction term is learned from data and injected into
+      the reduced system, improving the ROM accuracy while preserving a compact model structure.
+    </p>
+
+    <figure>
+      <img src="../images/pipeline_quad_rom.png" alt="Quad-ROM pipeline">
+      <figcaption>
+        Quad-ROM pipeline: a quadratic closure term is learned and added to the reduced model.
+      </figcaption>
+    </figure>
+
+    <ul class="post-tldr">
+      Can we replace the differential filter in L-ROM with something more stable and accurate?
+    </ul>
+    <p>
+      In <strong>StabOp-L-ROM</strong>, the differential filter used in Leray-type regularization is replaced by a
+      learnable stabilization operator, called <strong>StabOp</strong>. Instead of fixing a filter radius \(\delta\),
+      we learn a map that acts on the reduced velocity. Depending on the chosen ansatz, StabOp can be
+      <strong>linear</strong>, <strong>quadratic</strong>, or <strong>nonlinear</strong> with respect to the reduced
+      velocity. This makes the stabilization adaptive to the reduced dynamics and to the target quantity of interest,
+      while keeping the Leray-ROM structure.
+    </p>
+  </section>
+
+  <section id="publications">
+    <h2>Related publications</h2>
+    <ul class="post-tldr">
+      G. Codega, A. Ivagnes, N. Demo, G. Rozza,
+      <em>Machine Learning-based quadratic closures for non-intrusive Reduced Order Models</em>,
+      SIAM Journal on Scientific Computing, 2026.
+      <a href="https://doi.org/10.1137/25M1766759">doi</a> ·
+      <a href="https://arxiv.org/abs/2506.09830">arXiv</a>
+    </ul>
+    <ul class="post-tldr">
+      A. Ivagnes, G. Stabile, G. Rozza,
+      <em>Data-driven Closure Strategies for Parametrized Reduced Order Models via Deep Operator Networks</em>,
+      Computer Methods in Applied Mechanics and Engineering, 2026.
+      <a href="https://doi.org/10.1016/j.cma.2026.118900">doi</a> ·
+      <a href="https://arxiv.org/abs/2505.17305">arXiv</a>
+    </ul>
+    <ul class="post-tldr">
+      P. H. Tsai, A. Ivagnes, A. Quaini, T. Iliescu, G. Rozza,
+      <em>StabOp: A Data-Driven Stabilization Operator for Reduced Order Modeling</em>,
+      Computer Methods in Applied Mechanics and Engineering, 2026.
+      <a href="https://doi.org/10.1016/j.cma.2026.118990">doi</a> ·
+      <a href="https://arxiv.org/abs/2602.07745">arXiv</a>
+    </ul>
+  </section>
+
+</article>
 
 </body>
 </html>
