@@ -18,25 +18,61 @@
     // Remove no-js class
     $('html').removeClass('no-js');
 
+    // Height of the fixed navigation bar, used to offset anchor scrolling
+    var navOffset = 96;
+
     // Animate to section when nav is clicked
     $('header a').click(function(e) {
 
         // Treat as normal link if no-scroll class
         if ($(this).hasClass('no-scroll')) return;
 
-        e.preventDefault();
         var heading = $(this).attr('href');
-        var scrollDistance = $(heading).offset().top;
+
+        // Only intercept in-page anchors
+        if (!heading || heading.charAt(0) !== '#') return;
+
+        var target = $(heading);
+        if (!target.length) return;
+
+        e.preventDefault();
+        var scrollDistance = Math.max(0, target.offset().top - navOffset);
 
         $('html, body').animate({
             scrollTop: scrollDistance + 'px'
-        }, Math.abs(window.pageYOffset - $(heading).offset().top) / 1);
+        }, 650);
 
         // Hide the menu once clicked if mobile
         if ($('header').hasClass('active')) {
             $('header, body').removeClass('active');
         }
     });
+
+    // Highlight the nav item of the section currently in view
+    if ('IntersectionObserver' in window) {
+        var sectionLinks = $('header a').filter(function() {
+            var href = $(this).attr('href');
+            return href && href.charAt(0) === '#';
+        });
+
+        var sections = sectionLinks.map(function() {
+            return document.querySelector($(this).attr('href'));
+        }).get().filter(function(section) {
+            return !!section;
+        });
+
+        var spy = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                sectionLinks.removeClass('is-current');
+                sectionLinks.filter('[href="#' + entry.target.id + '"]').addClass('is-current');
+            });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+        sections.forEach(function(section) {
+            spy.observe(section);
+        });
+    }
 
     // Scroll to top
     $('#to-top').click(function() {
@@ -47,10 +83,26 @@
 
     // Scroll to first element
     $('#lead-down span').click(function() {
-        var scrollDistance = $('#lead').next().offset().top;
+        var next = $('#lead').next();
+        if (!next.length) return;
         $('html, body').animate({
-            scrollTop: scrollDistance + 'px'
+            scrollTop: Math.max(0, next.offset().top - navOffset) + 'px'
         }, 500);
+    });
+
+    // Keyboard support for the custom scroll controls
+    $('#lead-down span, #to-top').on('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $(this).trigger('click');
+        }
+    });
+
+    // Close the mobile menu with Escape
+    $(document).on('keydown', function(e) {
+        if (e.key === 'Escape') {
+            $('header, body').removeClass('active');
+        }
     });
 
     // Create timeline
@@ -87,6 +139,14 @@
     // Close mobile menu
     $('#mobile-menu-close').click(function() {
         $('header, body').removeClass('active');
+    });
+
+    // Keyboard support for the mobile menu controls
+    $('#mobile-menu-open, #mobile-menu-close').on('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $(this).trigger('click');
+        }
     });
 
     // Load additional projects

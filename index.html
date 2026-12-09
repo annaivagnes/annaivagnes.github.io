@@ -6,21 +6,24 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Anna Ivagnes</title>
+    <meta name="description" content="Anna Ivagnes — Post-doctoral researcher at SISSA (Trieste) working on data-driven stabilization, filtering and reduced order models for convection-dominated flows.">
 	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 	<link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Lato:wght@300;400;700;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="libs/font-awesome/css/font-awesome.min.css">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
 </head>
 
 <body>
-    <div id="mobile-menu-open" class="shadow-large">
+    <div id="mobile-menu-open" class="shadow-large" role="button" tabindex="0" aria-label="Open menu">
         <i class="fa fa-bars" aria-hidden="true"></i>
     </div>
     <!-- End #mobile-menu-toggle -->
     <header>
-        <div id="mobile-menu-close">
+        <div id="mobile-menu-close" role="button" tabindex="0" aria-label="Close menu">
             <span>Close</span> <i class="fa fa-times" aria-hidden="true"></i>
         </div>
         <ul id="menu" class="shadow">
@@ -43,7 +46,7 @@
                 <a href="#contact">Contact</a>
             </li>
             <li>
-				<a href="https://raw.githubusercontent.com/annaivagnes/annaivagnes.github.io/master/CV_updated_21oct26.pdf">
+				<a class="nav-cta no-scroll" href="https://raw.githubusercontent.com/annaivagnes/annaivagnes.github.io/master/CV_updated_21oct26.pdf">
 					Download CV</a>
             </li>
 
@@ -55,31 +58,27 @@
         <div id="lead-content">
             <h1>Anna Ivagnes</h1>
             <h2>Post-doctoral researcher @ SISSA (Trieste, Italy)</h2>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-15">
-                        <li>
-                            <a href="https://github.com/annaivagnes" target="_blank"><i class="fa fa-github" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/anna-ivagnes-2904521b6/" target="_blank"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="mailto:anna.ivagnes@sissa.it" target="_blank"><i class="fa fa-envelope" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://scholar.google.com/citations?user=xLE1j4IAAAAJ&amp;hl=it&amp;oi=ao" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa fa-graduation-cap" aria-hidden="true"></i></a>
-                        </li>
-                </div>
-            </div>
-        </div>
+            <ul class="lead-social">
+                <li>
+                    <a href="https://github.com/annaivagnes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/anna-ivagnes-2904521b6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a href="mailto:anna.ivagnes@sissa.it" aria-label="Email"><i class="fa fa-envelope" aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a href="https://scholar.google.com/citations?user=xLE1j4IAAAAJ&amp;hl=it&amp;oi=ao" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa fa-graduation-cap" aria-hidden="true"></i></a>
+                </li>
+            </ul>
         </div>
         <!-- End #lead-content -->
 
         <div id="lead-overlay"></div>
 
         <div id="lead-down">
-            <span>
+            <span role="button" tabindex="0" aria-label="Scroll to content">
                 <i class="fa fa-chevron-down" aria-hidden="true"></i>
             </span>
         </div>
@@ -89,18 +88,23 @@
 
     <div id="about">
         <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h2 class="heading">About Me</h2>
-                </div>
-                <div class="col-md-8">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="heading heading--left">About Me</h2>
                     <p>
                         I'm a post-doctoral researcher in the SISSA mathLab group, based in Trieste (Italy).
                         Currently working on data-driven stabilization and filtering approaches to enhance the
 						simulations of convection-dominated flows.
-                        <img src="images/anna.png" alt="Photo">
                     </p>
+                    <ul class="about-chips">
+                        <li>Data-driven stabilization</li>
+                        <li>Reduced Order Modeling</li>
+                        <li>Scientific Machine Learning</li>
+                    </ul>
                 </div>
+                <figure class="about-photo">
+                    <img src="images/anna.png" alt="Portrait of Anna Ivagnes">
+                </figure>
             </div>
         </div>
     </div>
@@ -340,15 +344,28 @@
 <!-- End #projects -->
 <!-- Academic Service -->
 <div id="academic-service" class="background-alt">
-    <h2 class="heading">Academic Service &amp; Community Engagement</h2>
+    <h2 class="heading">Academic Service &amp; Appointments</h2>
     <div class="container">
         <div class="row">
-<div class="education-block">
+            <div class="education-block education-block--feature">
+                <h3>
+                    <a class="service-logo-link" href="https://euromathsoc.org/EMYA" target="_blank" rel="noopener noreferrer" aria-label="EMYA – EMS Young Academy">
+                        <img class="service-logo" src="images/logo-emya.png" alt="Logo EMYA – EMS Young Academy">
+                    </a>
+                    <span>Member of EMYA – EMS Young Academy <span class="service-period">(2027–2030)</span></span>
+                </h3>
+                <p>
+                    Selected as a member of the EMS Young Academy (EMYA) — the European Mathematical Society's
+                    academy for early-career mathematicians — for the term 2027–2030.
+                </p>
+                <a href="https://euromathsoc.org/EMYA" target="_blank" rel="noopener noreferrer" aria-label="EMYA – EMS Young Academy">EMYA – EMS Young Academy</a>
+            </div>
+            <div class="education-block">
                 <h3>
                     <a class="service-logo-link" href="https://www.simai.eu/simai-istituisce-la-commissione-simai-giovani-y-simai/" target="_blank" rel="noopener noreferrer" aria-label="Visita la pagina Y-SIMAI">
                         <img class="service-logo" src="images/logo-ysimai.png" alt="Logo Y-SIMAI">
                     </a>
-                    <span>President of Young-SIMAI (Jan 2026-Now)</span>
+                    <span>President of Young-SIMAI <span class="service-period">(Jan 2026–Now)</span></span>
                 </h3>
                 <p>
                     Promoting scientific exchange and collaboration among young researchers in applied mathematics.
@@ -371,7 +388,7 @@
                     <a class="service-logo-link" href="https://siam-student-chapter-sissa.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito del SISSA SIAM Student Chapter">
                         <img class="service-logo" src="images/siamchapterlogo_blue.png" alt="Logo SISSA SIAM Student Chapter">
                     </a>
-                    <span>Officer of the SISSA SIAM Student Chapter (2023-2025)</span>
+                    <span>Officer of the SISSA SIAM Student Chapter <span class="service-period">(2023–2025)</span></span>
                 </h3>
                 <p>
                     Leading activities to promote applied mathematics,
@@ -598,25 +615,23 @@
 
 
     <div id="contact">
-        <h2><a href="mailto:anna.ivagnes@sissa.it" style="color: white;">Get in touch</a></h2>
-
+        <h2>Let's get in touch</h2>
+        <p>For collaborations, talks, or questions about my research, feel free to reach out by email.</p>
+        <a class="contact-btn" href="mailto:anna.ivagnes@sissa.it">
+            <i class="fa fa-envelope" aria-hidden="true"></i>
+            anna.ivagnes@sissa.it
+        </a>
     </div>
     <!-- End #contact -->
 
     <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-5 copyright">
-                    <p>
-                        Original template by <a href="https://github.com/RyanFitzgerald/devportfolio" target="_blank">Ryan Fitzgerald</a>
-                    </p>
-                </div>
-                <div class="col-sm-2 top">
-                    <span id="to-top">
-                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
-                    </span>
-                </div>
-            </div>
+        <div class="footer-inner">
+            <p class="copyright">
+                Original template by <a href="https://github.com/RyanFitzgerald/devportfolio" target="_blank" rel="noopener noreferrer">Ryan Fitzgerald</a>
+            </p>
+            <span id="to-top" role="button" tabindex="0" aria-label="Back to top">
+                <i class="fa fa-chevron-up" aria-hidden="true"></i>
+            </span>
         </div>
     </footer>
     <!-- End footer -->
